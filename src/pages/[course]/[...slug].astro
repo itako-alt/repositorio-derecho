@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getCourse } from '../../lib/courses';
+import { resolveTitle } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const ids = ['derecho-civil-2', 'derecho-penal-3', 'filosofia-del-derecho'] as const;
+  const paths = [];
+
+  for (const id of ids) {
+    const entries = await getCollection(id);
+    for (const entry of entries) {
+      paths.push({ params: { course: id, slug: entry.id }, props: { entry } });
+    }
+  }
+
+  return paths;
+}
+
+const { entry } = Astro.props;
+const course = getCourse(entry.collection)!;
+const title = resolveTitle(entry);
+const { Content } = await render(entry);
+---
+
+<Layout title={`${title} - ${course.name}`}>
+  <a href={`/${course.id}/`} class="text-sm text-stone-500 transition hover:text-stone-800">
+    ← Volver a {course.name}
+  </a>
+
+  <article class="prose prose-stone mt-6 max-w-none prose-headings:font-semibold prose-a:text-stone-900">
+    {entry.data.title && <h1>{entry.data.title}</h1>}
+    {entry.data.description && <p class="lead">{entry.data.description}</p>}
+    <Content />
+  </article>
+</Layout>

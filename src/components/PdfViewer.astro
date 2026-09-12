@@ -1,0 +1,216 @@
+---
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<div class="pdf-viewer" data-src={src}>
+  <div class="pdf-viewer__stage">
+    <p class="pdf-viewer__status">Cargando diapositivas...</p>
+    <canvas class="pdf-viewer__canvas" hidden></canvas>
+  </div>
+  <div class="pdf-viewer__controls">
+    <button type="button" class="pdf-viewer__btn" data-action="prev" aria-label="Diapositiva anterior" disabled>
+      ←
+    </button>
+    <span class="pdf-viewer__page">-- / --</span>
+    <button type="button" class="pdf-viewer__btn" data-action="next" aria-label="Diapositiva siguiente" disabled>
+      →
+    </button>
+    <button type="button" class="pdf-viewer__btn pdf-viewer__btn--fullscreen" data-action="fullscreen" aria-label="Pantalla completa">
+      ⛶
+    </button>
+  </div>
+</div>
+
+<style>
+  .pdf-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-radius: 1rem;
+    border: 1px solid #e7e5e4;
+    background: #fff;
+    padding: 1rem;
+  }
+
+  .pdf-viewer:fullscreen {
+    justify-content: center;
+    padding: 2rem;
+    background: #1c1917;
+  }
+
+  .pdf-viewer__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    border-radius: 0.75rem;
+    background: #fafaf9;
+    overflow: auto;
+  }
+
+  .pdf-viewer:fullscreen .pdf-viewer__stage {
+    background: transparent;
+    flex: 1;
+  }
+
+  .pdf-viewer__status {
+    font-size: 0.875rem;
+    color: #78716c;
+  }
+
+  .pdf-viewer__canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .pdf-viewer__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .pdf-viewer__page {
+    min-width: 4.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #57534e;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pdf-viewer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid #e7e5e4;
+    background: #fff;
+    color: #292524;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .pdf-viewer__btn:hover:not(:disabled) {
+    background: #f5f5f4;
+    border-color: #d6d3d1;
+  }
+
+  .pdf-viewer__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .pdf-viewer__btn--fullscreen {
+    margin-left: 0.5rem;
+  }
+</style>
+
+<script>
+  import * as pdfjsLib from 'pdfjs-dist';
+  import pdfWorkerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerSrc;
+
+  class PdfSlideViewer {
+    root: HTMLElement;
+    canvas: HTMLCanvasElement;
+    status: HTMLElement;
+    pageLabel: HTMLElement;
+    prevBtn: HTMLButtonElement;
+    nextBtn: HTMLButtonElement;
+    fullscreenBtn: HTMLButtonElement;
+    pdf: import('pdfjs-dist').PDFDocumentProxy | null = null;
+    pageNum = 1;
+    rendering = false;
+    resizeTimeout: ReturnType<typeof setTimeout> | null = null;
+
+    constructor(root: HTMLElement) {
+      this.root = root;
+      this.canvas = root.querySelector('.pdf-viewer__canvas')!;
+      this.status = root.querySelector('.pdf-viewer__status')!;
+      this.pageLabel = root.querySelector('.pdf-viewer__page')!;
+      this.prevBtn = root.querySelector('[data-action="prev"]')!;
+      this.nextBtn = root.querySelector('[data-action="next"]')!;
+      this.fullscreenBtn = root.querySelector('[data-action="fullscreen"]')!;
+
+      this.prevBtn.addEventListener('click', () => this.goTo(this.pageNum - 1));
+      this.nextBtn.addEventListener('click', () => this.goTo(this.pageNum + 1));
+      this.fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
+      document.addEventListener('keydown', (event) => this.onKeydown(event));
+      window.addEventListener('resize', () => this.onResize());
+
+      this.load();
+    }
+
+    async load() {
+      const src = this.root.dataset.src!;
+      try {
+        this.pdf = await pdfjsLib.getDocument({ url: src }).promise;
+        this.status.hidden = true;
+        this.canvas.hidden = false;
+        await this.renderPage(1);
+      } catch (error) {
+        this.status.textContent = 'No se pudo cargar el PDF.';
+        console.error(error);
+      }
+    }
+
+    onKeydown(event: KeyboardEvent) {
+      if (!this.root.contains(document.activeElement) && document.fullscreenElement !== this.root) return;
+      if (event.key === 'ArrowRight') this.goTo(this.pageNum + 1);
+      if (event.key === 'ArrowLeft') this.goTo(this.pageNum - 1);
+    }
+
+    onResize() {
+      if (this.resizeTimeout) clearTimeout(this.resizeTimeout);
+      this.resizeTimeout = setTimeout(() => this.renderPage(this.pageNum), 150);
+    }
+
+    async goTo(n: number) {
+      if (!this.pdf || this.rendering) return;
+      if (n < 1 || n > this.pdf.numPages) return;
+      await this.renderPage(n);
+    }
+
+    async renderPage(n: number) {
+      if (!this.pdf) return;
+      this.rendering = true;
+      const page = await this.pdf.getPage(n);
+      const stage = this.canvas.parentElement as HTMLElement;
+      const containerWidth = Math.min(stage.clientWidth || 800, 960);
+      const baseViewport = page.getViewport({ scale: 1 });
+      const scale = containerWidth / baseViewport.width;
+      const viewport = page.getViewport({ scale });
+      this.canvas.width = viewport.width;
+      this.canvas.height = viewport.height;
+      await page.render({ canvas: this.canvas, viewport }).promise;
+
+      this.pageNum = n;
+      this.pageLabel.textContent = `${n} / ${this.pdf.numPages}`;
+      this.prevBtn.disabled = n <= 1;
+      this.nextBtn.disabled = n >= this.pdf.numPages;
+      this.rendering = false;
+    }
+
+    toggleFullscreen() {
+      if (document.fullscreenElement === this.root) {
+        document.exitFullscreen();
+      } else {
+        this.root.requestFullscreen?.();
+      }
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('.pdf-viewer').forEach((el) => new PdfSlideViewer(el));
+</script>

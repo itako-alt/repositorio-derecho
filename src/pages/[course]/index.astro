@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { courses, getCourse } from '../../lib/courses';
+import { groupResourcesByWeek, resolveTitle } from '../../lib/content';
+import type { WeekItem } from '../../lib/content';
+import { getPdfAssets, titleFromFilename } from '../../lib/pdfs';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { course: course.id } }));
+}
+
+const { course: courseId } = Astro.params;
+const course = getCourse(courseId)!;
+
+const entries = await getCollection(course.id);
+const noteItems: WeekItem[] = entries.map((entry) => ({
+  id: entry.id,
+  title: resolveTitle(entry),
+  description: entry.data.description,
+  kind: 'note',
+}));
+
+const pdfItems: WeekItem[] = getPdfAssets(course.id).map((asset) => ({
+  id: asset.id,
+  title: titleFromFilename(asset.filename),
+  kind: 'slides',
+}));
+
+const { weeks, unassigned } = groupResourcesByWeek([...noteItems, ...pdfItems]);
+
+function hrefFor(item: WeekItem): string {
+  const base = item.kind === 'slides' ? `/${course.id}/slides` : `/${course.id}`;
+  return `${base}/${item.id}/`;
+}
+---
+
+<Layout title={`${course.name} - Mi Segunda Memoria`}>
+  <a href="/" class="text-sm text-stone-500 transition hover:text-stone-800">← Volver al inicio</a>
+
+  <header class="mt-4 mb-10">
+    <span class="text-3xl">{course.emoji}</span>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-stone-900">{course.name}</h1>
+    <p class="mt-2 text-stone-600">{course.description}</p>
+    <p class="mt-1 text-sm text-stone-400">
+      Coloca tus apuntes (.md) y diapositivas (.pdf) dentro de{' '}
+      <code class="rounded bg-stone-100 px-1.5 py-0.5">src/content/{course.id}/semana-N/</code>
+    </p>
+  </header>
+
+  <div class="flex flex-col gap-3">
+    {
+      weeks.map((week) => (
+        <section
+          class:list={[
+            'rounded-xl border p-5',
+            week.items.length > 0
+              ? 'border-stone-200 bg-white'
+              : 'border-dashed border-stone-200 bg-stone-50/60',
+          ]}
+        >
+          <h2 class="font-semibold text-stone-900">{week.label}</h2>
+
+          {week.items.length === 0 ? (
+            <p class="mt-1 text-sm text-stone-400">Sin recursos todavía.</p>
+          ) : (
+            <ul class="mt-3 flex flex-col gap-2">
+              {week.items.map((item) => (
+                <li>
+                  <a
+                    href={hrefFor(item)}
+                    class="flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 transition hover:border-stone-300 hover:bg-white hover:shadow-sm"
+                  >
+                    <span>
+                      <span class="font-medium text-stone-800">{item.title}</span>
+                      {item.description && (
+                        <p class="mt-0.5 text-sm text-stone-500">{item.description}</p>
+                      )}
+                    </span>
+                    <span class="shrink-0 rounded-full bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-600">
+                      {item.kind === 'slides' ? '📽️ Diapositivas' : '📄 Apunte'}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    {
+      unassigned.length > 0 && (
+        <section class="rounded-xl border border-amber-200 bg-amber-50 p-5">
+          <h2 class="font-semibold text-stone-900">Otros recursos</h2>
+          <p class="mt-1 text-sm text-stone-500">
+            Archivos que no están dentro de una carpeta <code>semana-N</code>.
+          </p>
+          <ul class="mt-3 flex flex-col gap-2">
+            {unassigned.map((item) => (
+              <li>
+                <a
+                  href={hrefFor(item)}
+                  class="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-white px-4 py-3 transition hover:border-amber-300 hover:shadow-sm"
+                >
+                  <span>
+                    <span class="font-medium text-stone-800">{item.title}</span>
+                    {item.description && (
+                      <p class="mt-0.5 text-sm text-stone-500">{item.description}</p>
+                    )}
+                  </span>
+                  <span class="shrink-0 rounded-full bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-600">
+                    {item.kind === 'slides' ? '📽️ Diapositivas' : '📄 Apunte'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Layout>
