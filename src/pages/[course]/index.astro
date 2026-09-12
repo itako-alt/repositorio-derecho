@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
 import { courses, getCourse } from '../../lib/courses';
 import { groupResourcesByWeek, resolveTitle } from '../../lib/content';
 import type { WeekItem } from '../../lib/content';
@@ -36,15 +37,25 @@ function hrefFor(item: WeekItem): string {
 ---
 
 <Layout title={`${course.name} - Mi Segunda Memoria`}>
-  <a href="/" class="text-sm text-stone-500 transition hover:text-stone-800">← Volver al inicio</a>
+  <a
+    href="/"
+    class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+  >
+    <Icon name="chevron-left" class="h-4 w-4" />
+    Volver al inicio
+  </a>
 
-  <header class="mt-4 mb-10">
-    <span class="text-3xl">{course.emoji}</span>
-    <h1 class="mt-3 text-3xl font-bold tracking-tight text-stone-900">{course.name}</h1>
-    <p class="mt-2 text-stone-600">{course.description}</p>
-    <p class="mt-1 text-sm text-stone-400">
+  <header class="mt-4 mb-10 border-b border-slate-200 pb-6">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-md bg-slate-800">
+      <Icon name={course.icon} class="h-6 w-6 text-brass-400" />
+    </span>
+    <h1 class="mt-4 font-serif text-3xl font-semibold tracking-tight text-slate-900">
+      {course.name}
+    </h1>
+    <p class="mt-2 text-slate-600">{course.description}</p>
+    <p class="mt-1 text-sm text-slate-400">
       Coloca tus apuntes (.md) y diapositivas (.pdf) dentro de{' '}
-      <code class="rounded bg-stone-100 px-1.5 py-0.5">src/content/{course.id}/semana-N/</code>
+      <code class="rounded bg-slate-100 px-1.5 py-0.5">src/content/{course.id}/semana-N/</code>
     </p>
   </header>
 
@@ -53,32 +64,36 @@ function hrefFor(item: WeekItem): string {
       weeks.map((week) => (
         <section
           class:list={[
-            'rounded-xl border p-5',
+            'rounded-lg border p-5',
             week.items.length > 0
-              ? 'border-stone-200 bg-white'
-              : 'border-dashed border-stone-200 bg-stone-50/60',
+              ? 'border-slate-200 bg-white'
+              : 'border-dashed border-slate-200 bg-slate-50/60',
           ]}
         >
-          <h2 class="font-semibold text-stone-900">{week.label}</h2>
+          <h2 class="font-semibold text-slate-900">{week.label}</h2>
 
           {week.items.length === 0 ? (
-            <p class="mt-1 text-sm text-stone-400">Sin recursos todavía.</p>
+            <p class="mt-1 text-sm text-slate-400">Sin recursos todavia.</p>
           ) : (
             <ul class="mt-3 flex flex-col gap-2">
               {week.items.map((item) => (
                 <li>
                   <a
                     href={hrefFor(item)}
-                    class="flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 transition hover:border-stone-300 hover:bg-white hover:shadow-sm"
+                    class="flex items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm"
                   >
                     <span>
-                      <span class="font-medium text-stone-800">{item.title}</span>
+                      <span class="font-medium text-slate-800">{item.title}</span>
                       {item.description && (
-                        <p class="mt-0.5 text-sm text-stone-500">{item.description}</p>
+                        <p class="mt-0.5 text-sm text-slate-500">{item.description}</p>
                       )}
                     </span>
-                    <span class="shrink-0 rounded-full bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-600">
-                      {item.kind === 'slides' ? '📽️ Diapositivas' : '📄 Apunte'}
+                    <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
+                      <Icon
+                        name={item.kind === 'slides' ? 'presentation' : 'file-text'}
+                        class="h-3.5 w-3.5 text-brass-600"
+                      />
+                      {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
                     </span>
                   </a>
                 </li>
@@ -91,26 +106,30 @@ function hrefFor(item: WeekItem): string {
 
     {
       unassigned.length > 0 && (
-        <section class="rounded-xl border border-amber-200 bg-amber-50 p-5">
-          <h2 class="font-semibold text-stone-900">Otros recursos</h2>
-          <p class="mt-1 text-sm text-stone-500">
-            Archivos que no están dentro de una carpeta <code>semana-N</code>.
+        <section class="rounded-lg border border-brass-300 bg-brass-50 p-5">
+          <h2 class="font-semibold text-slate-900">Otros recursos</h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Archivos que no estan dentro de una carpeta <code>semana-N</code>.
           </p>
           <ul class="mt-3 flex flex-col gap-2">
             {unassigned.map((item) => (
               <li>
                 <a
                   href={hrefFor(item)}
-                  class="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-white px-4 py-3 transition hover:border-amber-300 hover:shadow-sm"
+                  class="flex items-center justify-between gap-3 rounded-md border border-brass-200 bg-white px-4 py-3 transition hover:border-brass-400 hover:shadow-sm"
                 >
                   <span>
-                    <span class="font-medium text-stone-800">{item.title}</span>
+                    <span class="font-medium text-slate-800">{item.title}</span>
                     {item.description && (
-                      <p class="mt-0.5 text-sm text-stone-500">{item.description}</p>
+                      <p class="mt-0.5 text-sm text-slate-500">{item.description}</p>
                     )}
                   </span>
-                  <span class="shrink-0 rounded-full bg-stone-200 px-2 py-0.5 text-xs font-medium text-stone-600">
-                    {item.kind === 'slides' ? '📽️ Diapositivas' : '📄 Apunte'}
+                  <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
+                    <Icon
+                      name={item.kind === 'slides' ? 'presentation' : 'file-text'}
+                      class="h-3.5 w-3.5 text-brass-600"
+                    />
+                    {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
                   </span>
                 </a>
               </li>

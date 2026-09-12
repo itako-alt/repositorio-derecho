@@ -1,0 +1,138 @@
+---
+import Icon from './Icon.astro';
+import { courses } from '../lib/courses';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+
+function isActiveCourse(courseId: string): boolean {
+  return path === `/${courseId}` || path.startsWith(`/${courseId}/`);
+}
+---
+
+<button
+  type="button"
+  id="sidebar-toggle"
+  class="fixed top-4 left-4 z-50 inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 shadow-sm lg:hidden"
+  aria-label="Abrir menú"
+  aria-expanded="false"
+  aria-controls="sidebar"
+>
+  <Icon name="menu" class="h-5 w-5" />
+</button>
+
+<style>
+  /* Especificidad ID+clase para ganarle siempre a `inline-flex` (misma
+     especificidad que `hidden` de Tailwind, y el orden en la hoja generada
+     no está garantizado). */
+  #sidebar-toggle.hidden {
+    display: none;
+  }
+</style>
+
+<div
+  id="sidebar-backdrop"
+  class="fixed inset-0 z-40 hidden bg-slate-950/50 lg:hidden"
+  data-sidebar-backdrop
+></div>
+
+<aside
+  id="sidebar"
+  class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-slate-800 text-slate-100 transition-transform duration-200 ease-out lg:translate-x-0"
+  data-sidebar
+>
+  <div class="flex items-center justify-between gap-2 border-b border-slate-700/80 px-6 py-6">
+    <a href="/" class="flex flex-col">
+      <span class="font-serif text-lg font-semibold tracking-tight text-white">
+        Mi Segunda Memoria
+      </span>
+      <span class="text-xs font-medium tracking-[0.2em] text-brass-400 uppercase">UPAO</span>
+    </a>
+    <button
+      type="button"
+      id="sidebar-close"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-slate-700/60 hover:text-white lg:hidden"
+      aria-label="Cerrar menú"
+    >
+      <Icon name="x" class="h-5 w-5" />
+    </button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-4 py-6">
+    <a
+      href="/"
+      class:list={[
+        'flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+        isHome
+          ? 'bg-slate-700/60 text-white'
+          : 'text-slate-300 hover:bg-slate-700/40 hover:text-white',
+      ]}
+    >
+      <Icon name="home" class="h-4 w-4 text-brass-400" />
+      Inicio
+    </a>
+
+    <p class="mt-6 mb-2 px-3 text-xs font-semibold tracking-[0.15em] text-slate-500 uppercase">
+      Cursos
+    </p>
+
+    <ul class="flex flex-col gap-1">
+      {
+        courses.map((course) => {
+          const active = isActiveCourse(course.id);
+          return (
+            <li>
+              <a
+                href={`/${course.id}/`}
+                class:list={[
+                  'flex items-center gap-3 rounded-md border-l-2 px-3 py-2.5 text-sm font-medium transition-colors',
+                  active
+                    ? 'border-brass-400 bg-slate-700/60 text-white'
+                    : 'border-transparent text-slate-300 hover:bg-slate-700/40 hover:text-white',
+                ]}
+              >
+                <Icon
+                  name={course.icon}
+                  class:list={['h-4 w-4 shrink-0', active ? 'text-brass-400' : 'text-slate-400']}
+                />
+                <span>{course.name}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+
+  <div class="border-t border-slate-700/80 px-6 py-4 text-xs text-slate-500">
+    Repositorio de estudio personal
+  </div>
+</aside>
+
+<script>
+  const toggle = document.getElementById('sidebar-toggle');
+  const closeBtn = document.getElementById('sidebar-close');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.querySelector('[data-sidebar-backdrop]') as HTMLElement | null;
+
+  function openSidebar() {
+    sidebar?.classList.remove('-translate-x-full');
+    backdrop?.classList.remove('hidden');
+    toggle?.classList.add('hidden');
+    toggle?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSidebar() {
+    sidebar?.classList.add('-translate-x-full');
+    backdrop?.classList.add('hidden');
+    toggle?.classList.remove('hidden');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle?.addEventListener('click', openSidebar);
+  closeBtn?.addEventListener('click', closeSidebar);
+  backdrop?.addEventListener('click', closeSidebar);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeSidebar();
+  });
+</script>
