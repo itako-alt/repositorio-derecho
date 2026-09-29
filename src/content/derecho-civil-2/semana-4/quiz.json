@@ -1,0 +1,64 @@
+{
+  "mcq": [
+    {
+      "question": "En la representación, los efectos del acto celebrado recaen sobre:",
+      "options": ["El representante", "El representado", "Un tercero ajeno", "Nadie, el acto queda suspendido"],
+      "correctIndex": 1
+    },
+    {
+      "question": "En la representación directa, el representante le dice al tercero:",
+      "options": ["Nada, actúa en silencio", "Que actúa en nombre de otra persona", "Que es el único interesado", "Que necesita autorización judicial"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La diferencia entre representante y 'nuncio' (mensajero) es que el nuncio:",
+      "options": ["Decide y negocia con su propia voluntad", "Solo transmite una decisión ya tomada por otro", "Necesita siempre escritura pública", "Nunca puede actuar para un tercero"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El 'apoderamiento' es:",
+      "options": ["El documento donde consta el poder", "El acto mismo de entregar el poder", "La revocación del poder", "Un tipo de sociedad anónima"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El poder general solo alcanza para:",
+      "options": ["Actos de disposición como vender o hipotecar", "Actos de administración", "Actos mortis causa", "Actos ilícitos"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Para que un poder sirva para vender o hipotecar un bien, la ley exige que conste:",
+      "options": ["En un documento privado simple", "Por escritura pública", "De forma verbal ante testigos", "En cualquier formato, no hay exigencia"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La revocación del poder surte efecto entre representado y representante desde que:",
+      "options": ["Se inscribe en Registros Públicos", "Se comunica al representante", "Pasan 30 días", "Lo autoriza un juez"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La ratificación se aplica a actos que, por falta de poder, eran:",
+      "options": ["Anulables", "Ineficaces", "Nulos de pleno derecho", "Válidos desde el inicio"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "En la representación ___, el representante actúa como si fuera él mismo, sin avisar que lo hace para otro.",
+      "answer": "indirecta",
+      "accept": ["oculta"]
+    },
+    {
+      "sentence": "El ___ es el acto mismo de entregar el poder al representante.",
+      "answer": "apoderamiento"
+    },
+    {
+      "sentence": "Para vender o hipotecar un bien, el poder debe constar en ___ pública.",
+      "answer": "escritura"
+    },
+    {
+      "sentence": "La ___ se aplica a actos ineficaces por falta de poder, y su efecto es retroactivo.",
+      "answer": "ratificacion",
+      "accept": ["ratificación"]
+    }
+  ]
+}

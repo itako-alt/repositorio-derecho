@@ -1,0 +1,52 @@
+{
+  "mcq": [
+    {
+      "question": "En el homicidio simple (art. 106), ¿quién puede ser sujeto activo?",
+      "options": ["Solo un familiar de la víctima", "Cualquier persona", "Solo quien actúa por lucro", "Solo el cónyuge"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El elemento subjetivo clave del parricidio (art. 107) es que el agente actúe:",
+      "options": ["Con ferocidad", "A sabiendas del vínculo con la víctima", "Por encargo de un tercero", "Con alevosía únicamente"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Cuando un varón mata a una mujer en un contexto de violencia de género, el delito se llama:",
+      "options": ["Parricidio", "Homicidio simple", "Feminicidio", "Sicariato"],
+      "correctIndex": 2
+    },
+    {
+      "question": "¿Cuál de las siguientes NO es una agravante del asesinato (art. 108)?",
+      "options": ["Ferocidad", "Gran crueldad", "Alevosía", "Legítima defensa"],
+      "correctIndex": 3
+    },
+    {
+      "question": "Si Juan mata a una persona creyendo que es un desconocido, y resulta ser su padre biológico (sin saberlo), responde por:",
+      "options": ["Parricidio", "Homicidio simple", "Feminicidio", "Asesinato"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El sicariato (art. 108-C) se caracteriza porque el agente mata:",
+      "options": ["Por emoción violenta", "Por encargo o pago", "Por error de tipo", "En legítima defensa"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "El parricidio exige que el agente actúe '___', es decir, conociendo el vínculo que tiene con la víctima.",
+      "answer": "a sabiendas"
+    },
+    {
+      "sentence": "Cuando un varón mata a una mujer en contexto de violencia de género, el delito se llama ___.",
+      "answer": "feminicidio"
+    },
+    {
+      "sentence": "Matar por encargo a cambio de un pago se denomina ___.",
+      "answer": "sicariato"
+    },
+    {
+      "sentence": "El homicidio simple está tipificado en el artículo ___ del Código Penal.",
+      "answer": "106"
+    }
+  ]
+}

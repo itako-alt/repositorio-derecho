@@ -2,10 +2,12 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
+import QuizExpress from '../../components/QuizExpress.astro';
 import { courses, getCourse } from '../../lib/courses';
 import { groupResourcesByWeek, resolveTitle } from '../../lib/content';
 import type { WeekItem } from '../../lib/content';
 import { getPdfAssets, titleFromFilename } from '../../lib/pdfs';
+import { getQuizzesByWeek } from '../../lib/quiz';
 
 export function getStaticPaths() {
   return courses.map((course) => ({ params: { course: course.id } }));
@@ -14,6 +16,7 @@ export function getStaticPaths() {
 const { course: courseId } = Astro.params;
 const course = getCourse(courseId)!;
 
+const quizByWeek = await getQuizzesByWeek(course.id);
 const entries = await getCollection(course.id);
 const noteItems: WeekItem[] = entries.map((entry) => ({
   id: entry.id,
@@ -69,56 +72,60 @@ function downloadHrefFor(item: WeekItem): string {
 
   <div class="flex flex-col gap-3">
     {
-      weeks.map((week) => (
-        <section
-          class:list={[
-            'rounded-lg border p-5',
-            week.items.length > 0
-              ? 'border-slate-200 bg-white'
-              : 'border-dashed border-slate-200 bg-slate-50/60',
-          ]}
-        >
-          <h2 class="font-semibold text-slate-900">{week.label}</h2>
+      weeks.map((week) => {
+        const quiz = quizByWeek.get(week.number);
+        const hasContent = week.items.length > 0 || quiz;
+        return (
+          <section
+            class:list={[
+              'rounded-lg border p-5',
+              hasContent ? 'border-slate-200 bg-white' : 'border-dashed border-slate-200 bg-slate-50/60',
+            ]}
+          >
+            <h2 class="font-semibold text-slate-900">{week.label}</h2>
 
-          {week.items.length === 0 ? (
-            <p class="mt-1 text-sm text-slate-400">Sin recursos todavia.</p>
-          ) : (
-            <ul class="mt-3 flex flex-col gap-2">
-              {week.items.map((item) => (
-                <li class="flex items-stretch gap-2">
-                  <a
-                    href={hrefFor(item)}
-                    class="flex flex-1 items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm"
-                  >
-                    <span>
-                      <span class="font-medium text-slate-800">{item.title}</span>
-                      {item.description && (
-                        <p class="mt-0.5 text-sm text-slate-500">{item.description}</p>
-                      )}
-                    </span>
-                    <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
-                      <Icon
-                        name={item.kind === 'slides' ? 'presentation' : 'file-text'}
-                        class="h-3.5 w-3.5 text-brass-600"
-                      />
-                      {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
-                    </span>
-                  </a>
-                  <a
-                    href={downloadHrefFor(item)}
-                    download={item.kind === 'slides'}
-                    title="Descargar PDF"
-                    aria-label={`Descargar ${item.title} en PDF`}
-                    class="flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-slate-500 transition hover:border-brass-300 hover:text-brass-700"
-                  >
-                    <Icon name="download" class="h-4 w-4" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))
+            {week.items.length === 0 ? (
+              <p class="mt-1 text-sm text-slate-400">Sin recursos todavia.</p>
+            ) : (
+              <ul class="mt-3 flex flex-col gap-2">
+                {week.items.map((item) => (
+                  <li class="flex items-stretch gap-2">
+                    <a
+                      href={hrefFor(item)}
+                      class="flex flex-1 items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm"
+                    >
+                      <span>
+                        <span class="font-medium text-slate-800">{item.title}</span>
+                        {item.description && (
+                          <p class="mt-0.5 text-sm text-slate-500">{item.description}</p>
+                        )}
+                      </span>
+                      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
+                        <Icon
+                          name={item.kind === 'slides' ? 'presentation' : 'file-text'}
+                          class="h-3.5 w-3.5 text-brass-600"
+                        />
+                        {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
+                      </span>
+                    </a>
+                    <a
+                      href={downloadHrefFor(item)}
+                      download={item.kind === 'slides'}
+                      title="Descargar PDF"
+                      aria-label={`Descargar ${item.title} en PDF`}
+                      class="flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-slate-500 transition hover:border-brass-300 hover:text-brass-700"
+                    >
+                      <Icon name="download" class="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {quiz && <QuizExpress quizId={`${course.id}-${week.number}`} bank={quiz} />}
+          </section>
+        );
+      })
     }
 
     {

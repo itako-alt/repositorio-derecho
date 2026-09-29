@@ -1,0 +1,48 @@
+{
+  "mcq": [
+    {
+      "question": "Segun la teoria del delito, la adecuacion de la conducta al tipo penal descrito en la ley se llama:",
+      "options": ["Culpabilidad", "Tipicidad", "Antijuridicidad", "Punibilidad"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La contradiccion de la conducta con el ordenamiento juridico, salvo que concurra una causa de justificacion, se llama:",
+      "options": ["Tipicidad", "Imputabilidad", "Antijuridicidad", "Dolo"],
+      "correctIndex": 2
+    },
+    {
+      "question": "La reprochabilidad personal al autor por haber actuado de forma antijuridica pudiendo actuar de otro modo es:",
+      "options": ["La culpabilidad", "La tentativa", "La tipicidad", "La legitima defensa"],
+      "correctIndex": 0
+    },
+    {
+      "question": "¿Cual de las siguientes es una causa de justificacion que excluye la antijuridicidad?",
+      "options": ["El error de tipo", "La legitima defensa", "La reincidencia", "El concurso de delitos"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Las causas de justificacion excluyen:",
+      "options": ["La tipicidad de la conducta", "La antijuridicidad, no la tipicidad", "La punibilidad unicamente", "Nada, solo atenuan la pena"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "La ___ es la adecuacion de la conducta al tipo penal descrito en la ley.",
+      "answer": "tipicidad"
+    },
+    {
+      "sentence": "La ___ es la contradiccion de la conducta con el ordenamiento juridico.",
+      "answer": "antijuridicidad"
+    },
+    {
+      "sentence": "La ___ es la reprochabilidad personal al autor por haber podido actuar de otro modo.",
+      "answer": "culpabilidad"
+    },
+    {
+      "sentence": "El ejercicio legitimo de un derecho es una causa de ___.",
+      "answer": "justificacion",
+      "accept": ["justificación"]
+    }
+  ]
+}

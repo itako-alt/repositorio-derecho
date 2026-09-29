@@ -1,0 +1,53 @@
+{
+  "mcq": [
+    {
+      "question": "Para que aplique el homicidio por emoción violenta (art. 109), la reacción del agente debe ser:",
+      "options": ["Planificada con anticipación", "Casi inmediata a la provocación", "Posterior a un tiempo de reflexión", "Indiferente al tiempo transcurrido"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El infanticidio (art. 110) solo puede ser cometido por:",
+      "options": ["Cualquier familiar cercano", "El padre biológico", "La madre biológica, bajo estado puerperal", "Un médico tratante"],
+      "correctIndex": 2
+    },
+    {
+      "question": "En el homicidio culposo (art. 111), el agente:",
+      "options": ["Quiere matar y planifica el hecho", "No quiere matar, pero viola un deber objetivo de cuidado", "Actúa por piedad", "Actúa por encargo"],
+      "correctIndex": 1
+    },
+    {
+      "question": "¿Cuál NO es uno de los 4 requisitos copulativos del homicidio piadoso (art. 112)?",
+      "options": ["Enfermedad incurable", "Dolores intolerables", "Solicitud expresa del enfermo", "Autorización de un juez"],
+      "correctIndex": 3
+    },
+    {
+      "question": "En el Perú, el suicidio en sí mismo:",
+      "options": ["Es un delito grave", "No es delito", "Es delito solo si se consuma", "Es delito solo para menores de edad"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Si quien 'ayuda' a un suicidio termina ejecutando la muerte con sus propias manos, el hecho se convierte en:",
+      "options": ["Instigación al suicidio agravada", "Homicidio piadoso", "Homicidio (el delito cambia)", "Sigue siendo ayuda al suicidio"],
+      "correctIndex": 2
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "El homicidio por ___ requiere que el agente actúe bajo el dominio de cólera, celos o dolor, de forma casi inmediata a la provocación.",
+      "answer": "emocion violenta",
+      "accept": ["emoción violenta"]
+    },
+    {
+      "sentence": "El infanticidio solo puede cometerlo la ___ biológica de la víctima.",
+      "answer": "madre"
+    },
+    {
+      "sentence": "El homicidio piadoso exige que el enfermo padezca una enfermedad ___ y sufra dolores intolerables.",
+      "answer": "incurable"
+    },
+    {
+      "sentence": "En el Perú, el ___ en sí mismo no es delito, pero sí se castiga instigarlo o ayudarlo.",
+      "answer": "suicidio"
+    }
+  ]
+}

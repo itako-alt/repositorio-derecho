@@ -1,0 +1,381 @@
+---
+import Icon from './Icon.astro';
+import type { WeekQuizBank } from '../lib/quiz';
+
+interface Props {
+  quizId: string;
+  bank: WeekQuizBank;
+  mcqCount?: number;
+  fillBlankCount?: number;
+}
+
+const { quizId, bank, mcqCount = 4, fillBlankCount = 3 } = Astro.props;
+---
+
+<details class="quiz-express not-prose" data-quiz id={`quiz-${quizId}`}>
+  <summary>
+    <Icon name="pencil-line" class="h-4 w-4 text-brass-600" />
+    Examen Express
+    <span class="quiz-hint">preguntas distintas cada vez</span>
+  </summary>
+
+  <div class="quiz-body">
+    <script
+      type="application/json"
+      class="quiz-data"
+      data-mcq-count={mcqCount}
+      data-fill-count={fillBlankCount}
+      set:html={JSON.stringify(bank)}
+    />
+
+    <div class="quiz-mcq-list"></div>
+    <div class="quiz-fillblank-list"></div>
+
+    <div class="quiz-actions">
+      <button type="button" data-action="check" class="quiz-btn quiz-btn--primary">
+        Revisar respuestas
+      </button>
+      <button type="button" data-action="retry" class="quiz-btn">
+        <Icon name="refresh-cw" class="h-3.5 w-3.5" />
+        Otras preguntas
+      </button>
+    </div>
+
+    <p class="quiz-score" hidden></p>
+  </div>
+</details>
+
+<style>
+  .quiz-express {
+    margin-top: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e6d3a8;
+    background: #faf6ee;
+    padding: 0;
+  }
+
+  .quiz-express summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #5c4520;
+  }
+
+  .quiz-express summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .quiz-hint {
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: #92702c;
+  }
+
+  .quiz-body {
+    padding: 0 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .quiz-mcq-list,
+  .quiz-fillblank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .quiz-question {
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 0.85rem 1rem;
+  }
+
+  .quiz-question p {
+    margin: 0 0 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  .quiz-option:hover {
+    background: #f8fafc;
+  }
+
+  .quiz-option input {
+    margin-top: 0.2rem;
+  }
+
+  .quiz-option .quiz-letter {
+    font-weight: 700;
+    color: #92702c;
+  }
+
+  .quiz-option.is-correct {
+    background: #ecfdf3;
+    color: #166534;
+  }
+
+  .quiz-option.is-incorrect {
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  .quiz-fill-sentence {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.7;
+  }
+
+  .quiz-fill-sentence input {
+    width: 10rem;
+    max-width: 100%;
+    border: none;
+    border-bottom: 2px solid #c6a252;
+    background: transparent;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+    text-align: center;
+  }
+
+  .quiz-fill-sentence input:focus {
+    outline: none;
+    border-bottom-color: #745725;
+  }
+
+  .quiz-fill-sentence input.is-correct {
+    border-bottom-color: #16a34a;
+    color: #166534;
+  }
+
+  .quiz-fill-sentence input.is-incorrect {
+    border-bottom-color: #dc2626;
+    color: #991b1b;
+  }
+
+  .quiz-fill-answer {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: #991b1b;
+  }
+
+  .quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .quiz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.375rem;
+    border: 1px solid #d9bd7c;
+    background: #fff;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #745725;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .quiz-btn:hover {
+    background: #f2e9d2;
+  }
+
+  .quiz-btn--primary {
+    background: #92702c;
+    border-color: #92702c;
+    color: #fff;
+  }
+
+  .quiz-btn--primary:hover {
+    background: #745725;
+  }
+
+  .quiz-score {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+</style>
+
+<script>
+  interface McqQuestion {
+    question: string;
+    options: string[];
+    correctIndex: number;
+  }
+  interface FillBlankQuestion {
+    sentence: string;
+    answer: string;
+    accept?: string[];
+  }
+  interface QuizBank {
+    mcq: McqQuestion[];
+    fillBlank: FillBlankQuestion[];
+  }
+
+  function shuffle<T>(arr: T[]): T[] {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pick<T>(arr: T[], n: number): T[] {
+    return shuffle(arr).slice(0, Math.min(n, arr.length));
+  }
+
+  function normalize(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  class QuizExpress {
+    root: HTMLElement;
+    bank: QuizBank;
+    mcqCount: number;
+    fillCount: number;
+    mcqListEl: HTMLElement;
+    fillListEl: HTMLElement;
+    scoreEl: HTMLElement;
+    currentMcq: { q: McqQuestion; shuffledOptions: string[]; correctIndex: number }[] = [];
+    currentFill: FillBlankQuestion[] = [];
+
+    constructor(root: HTMLElement) {
+      this.root = root;
+      const dataEl = root.querySelector<HTMLScriptElement>('.quiz-data')!;
+      this.bank = JSON.parse(dataEl.textContent || '{"mcq":[],"fillBlank":[]}');
+      this.mcqCount = Number(dataEl.dataset.mcqCount ?? 4);
+      this.fillCount = Number(dataEl.dataset.fillCount ?? 3);
+      this.mcqListEl = root.querySelector('.quiz-mcq-list')!;
+      this.fillListEl = root.querySelector('.quiz-fillblank-list')!;
+      this.scoreEl = root.querySelector('.quiz-score')!;
+
+      root
+        .querySelector('[data-action="check"]')
+        ?.addEventListener('click', () => this.check());
+      root
+        .querySelector('[data-action="retry"]')
+        ?.addEventListener('click', () => this.render());
+
+      this.render();
+    }
+
+    render() {
+      this.scoreEl.hidden = true;
+      this.currentMcq = pick(this.bank.mcq, this.mcqCount).map((q) => {
+        const order = shuffle(q.options.map((_, i) => i));
+        return {
+          q,
+          shuffledOptions: order.map((i) => q.options[i]),
+          correctIndex: order.indexOf(q.correctIndex),
+        };
+      });
+      this.currentFill = pick(this.bank.fillBlank, this.fillCount);
+
+      this.mcqListEl.innerHTML = this.currentMcq
+        .map((item, qi) => {
+          const letters = ['A', 'B', 'C', 'D'];
+          const options = item.shuffledOptions
+            .map(
+              (opt, oi) => `
+              <label class="quiz-option" data-option-index="${oi}">
+                <input type="radio" name="mcq-${this.root.id}-${qi}" value="${oi}" />
+                <span><span class="quiz-letter">${letters[oi]}.</span> ${opt}</span>
+              </label>`,
+            )
+            .join('');
+          return `
+            <fieldset class="quiz-question" data-mcq-index="${qi}">
+              <p>${qi + 1}. ${item.q.question}</p>
+              ${options}
+            </fieldset>`;
+        })
+        .join('');
+
+      this.fillListEl.innerHTML = this.currentFill
+        .map((item, fi) => {
+          const [before, after] = item.sentence.split('___');
+          return `
+            <div class="quiz-question quiz-fill-sentence" data-fill-index="${fi}">
+              ${before ?? ''}<input type="text" autocomplete="off" spellcheck="false" />${after ?? ''}
+              <span class="quiz-fill-answer" hidden></span>
+            </div>`;
+        })
+        .join('');
+    }
+
+    check() {
+      let correct = 0;
+      const total = this.currentMcq.length + this.currentFill.length;
+
+      this.currentMcq.forEach((item, qi) => {
+        const fieldset = this.mcqListEl.querySelector(`[data-mcq-index="${qi}"]`)!;
+        const selected = fieldset.querySelector<HTMLInputElement>('input:checked');
+        const selectedIndex = selected ? Number(selected.value) : -1;
+        const isCorrect = selectedIndex === item.correctIndex;
+        if (isCorrect) correct++;
+
+        fieldset.querySelectorAll<HTMLElement>('.quiz-option').forEach((label) => {
+          const oi = Number(label.dataset.optionIndex);
+          label.classList.remove('is-correct', 'is-incorrect');
+          if (oi === item.correctIndex) label.classList.add('is-correct');
+          else if (oi === selectedIndex) label.classList.add('is-incorrect');
+        });
+      });
+
+      this.currentFill.forEach((item, fi) => {
+        const block = this.fillListEl.querySelector(`[data-fill-index="${fi}"]`)!;
+        const input = block.querySelector('input')!;
+        const answerHint = block.querySelector<HTMLElement>('.quiz-fill-answer')!;
+        const accepted = [item.answer, ...(item.accept ?? [])].map(normalize);
+        const isCorrect = accepted.includes(normalize(input.value));
+        input.classList.remove('is-correct', 'is-incorrect');
+        if (isCorrect) {
+          correct++;
+          input.classList.add('is-correct');
+          answerHint.hidden = true;
+        } else {
+          input.classList.add('is-incorrect');
+          answerHint.textContent = `Respuesta: ${item.answer}`;
+          answerHint.hidden = false;
+        }
+      });
+
+      this.scoreEl.textContent = `Resultado: ${correct} / ${total} correctas`;
+      this.scoreEl.hidden = false;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((el) => new QuizExpress(el));
+</script>

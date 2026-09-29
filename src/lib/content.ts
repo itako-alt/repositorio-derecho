@@ -39,7 +39,7 @@ export function resolveTitle(entry: CourseEntry): string {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
-function extractWeekNumber(folder: string): number | null {
+export function extractWeekNumber(folder: string): number | null {
   const match = folder.match(/^semana-0*(\d{1,2})$/i);
   if (!match) return null;
   const n = Number(match[1]);

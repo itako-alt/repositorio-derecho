@@ -1,0 +1,59 @@
+{
+  "mcq": [
+    {
+      "question": "El requisito del 'fin lícito', exigido por el art. 140 del Código Civil, corresponde al inciso:",
+      "options": ["1", "2", "3", "4"],
+      "correctIndex": 2
+    },
+    {
+      "question": "La causa fuente es:",
+      "options": ["La finalidad que persigue el sujeto", "El hecho que origina un efecto jurídico (ej. el contrato)", "Un motivo oculto e irrelevante", "Solo aplicable a actos mortis causa"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Para los anticausalistas, el concepto de causa:",
+      "options": ["Es esencial y autónomo", "Se confunde con el consentimiento y el objeto, por lo que es inútil", "Solo aplica al Derecho de Familia", "Debe inscribirse en Registros Públicos"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El Código Civil peruano de 1984 (el vigente) es, respecto de la causa:",
+      "options": ["Anticausalista", "Causalista", "Neutral", "No se pronuncia"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Para la teoría objetiva de la causa fin, los motivos psicológicos personales de cada parte:",
+      "options": ["Son siempre la causa del acto", "No cuentan como causa", "Deben inscribirse en escritura pública", "Solo importan en los actos gratuitos"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Según la teoría subjetiva, para que un motivo cuente como 'causa fin' debe ser manifestado, determinante y además:",
+      "options": ["Aceptado por la otra parte", "Registrado ante notario", "Anterior al acto en al menos un año", "Confirmado por un juez"],
+      "correctIndex": 0
+    },
+    {
+      "question": "La teoría que combina el fin objetivo y el fin subjetivo del acto jurídico se llama:",
+      "options": ["Causalismo clásico", "Teoría sincrética o unitaria", "Anticausalismo", "Teoría del dominus negotii"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "El art. 140 del Código Civil exige que el acto jurídico tenga un fin ___ como requisito de validez.",
+      "answer": "licito",
+      "accept": ["lícito"]
+    },
+    {
+      "sentence": "La causa ___ es el hecho que origina un efecto jurídico, como el contrato respecto de la obligación.",
+      "answer": "fuente"
+    },
+    {
+      "sentence": "Para los ___, la causa es un concepto inútil porque se confunde con el consentimiento y el objeto.",
+      "answer": "anticausalistas"
+    },
+    {
+      "sentence": "La teoría ___ combina el fin objetivo y el fin subjetivo del acto jurídico.",
+      "answer": "sincretica",
+      "accept": ["sincrética", "unitaria"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "mcq": [
+    {
+      "question": "En la obligación de dar bien cierto, el objeto está:",
+      "options": ["Determinado solo por género y cantidad", "Perfectamente individualizado desde el nacimiento de la obligación", "Sujeto a elección posterior del acreedor", "Indeterminado hasta el pago"],
+      "correctIndex": 1
+    },
+    {
+      "question": "En la obligación de dar bien incierto, el deudor:",
+      "options": ["Puede elegir el peor bien del género", "No puede elegir el peor bien del género", "Debe entregar el mejor bien posible", "No tiene obligación de elegir"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Si el bien cierto se pierde sin culpa del deudor:",
+      "options": ["El deudor paga el doble", "La obligación se extingue", "El acreedor puede exigir otro bien similar", "El deudor debe indemnizar igual"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Si la pérdida del bien cierto ocurre por culpa del deudor, este responde por:",
+      "options": ["Nada, la obligación se extingue igual", "Daños y perjuicios", "El doble del valor del bien", "Solo una disculpa formal"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La obligación de dar bien incierto requiere, para cumplirse, de:",
+      "options": ["Un acto posterior de elección", "La muerte del deudor", "Autorización judicial previa", "Nada adicional, se cumple automáticamente"],
+      "correctIndex": 0
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "En la obligación de dar bien ___, el objeto está individualizado desde el nacimiento de la obligación.",
+      "answer": "cierto"
+    },
+    {
+      "sentence": "En la obligación de dar bien ___, el objeto se determina solo por su género y cantidad.",
+      "answer": "incierto"
+    },
+    {
+      "sentence": "Si el bien cierto se pierde sin culpa del deudor, la obligación se ___.",
+      "answer": "extingue"
+    },
+    {
+      "sentence": "El deudor no puede elegir el ___ bien del género cuando la obligación es de dar bien incierto.",
+      "answer": "peor"
+    }
+  ]
+}

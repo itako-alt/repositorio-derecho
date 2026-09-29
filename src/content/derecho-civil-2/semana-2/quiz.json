@@ -1,0 +1,58 @@
+{
+  "mcq": [
+    {
+      "question": "La diferencia clave entre Acto Jurídico y Negocio Jurídico es que en el Negocio Jurídico:",
+      "options": ["Los efectos ya vienen fijados por la ley", "Las partes fijan libremente sus propias reglas (autonomía privada)", "No existe manifestación de voluntad", "Solo aplica al Derecho de Familia"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Un testamento es un ejemplo de acto jurídico:",
+      "options": ["Compuesto", "Simple", "Plurilateral", "Innominado"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Un rayo que cae y destruye una casa es:",
+      "options": ["Un acto jurídico, porque produce efectos legales", "Un hecho jurídico, pero no un acto jurídico", "Un negocio jurídico", "Un acto jurídico nominado"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El arrendamiento es un acto jurídico:",
+      "options": ["Innominado", "Nominado, porque el Código Civil lo regula con nombre propio", "Mortis causa", "Extrapatrimonial"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Donar dinero a una fundación sin recibir nada a cambio es un acto:",
+      "options": ["Oneroso", "Gratuito", "Bilateral recepticio", "De administración"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La constitución de una hipoteca es un acto jurídico:",
+      "options": ["Declarativo", "Constitutivo, porque crea un derecho que antes no existía", "Modal", "Puro"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El matrimonio es un ejemplo de acto jurídico:",
+      "options": ["Modal", "Puro, porque no se le puede imponer condiciones", "De disposición", "Innominado"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "El acto jurídico ___ requiere una sola manifestación de voluntad, como el testamento.",
+      "answer": "simple"
+    },
+    {
+      "sentence": "Los actos de ___ transfieren la propiedad o imponen un gravamen y exigen un poder especial.",
+      "answer": "disposicion",
+      "accept": ["disposición"]
+    },
+    {
+      "sentence": "El reconocimiento de un hijo extramatrimonial es un acto ___, porque confirma un vínculo que ya existía.",
+      "answer": "declarativo"
+    },
+    {
+      "sentence": "El matrimonio es un acto jurídico ___, porque la ley prohíbe imponerle condiciones.",
+      "answer": "puro"
+    }
+  ]
+}
