@@ -26,6 +26,7 @@ const pdfItems: WeekItem[] = getPdfAssets(course.id).map((asset) => ({
   id: asset.id,
   title: titleFromFilename(asset.filename),
   kind: 'slides',
+  pdfUrl: asset.url,
 }));
 
 const { weeks, unassigned } = groupResourcesByWeek([...noteItems, ...pdfItems]);
@@ -33,6 +34,13 @@ const { weeks, unassigned } = groupResourcesByWeek([...noteItems, ...pdfItems]);
 function hrefFor(item: WeekItem): string {
   const base = item.kind === 'slides' ? `/${course.id}/slides` : `/${course.id}`;
   return `${base}/${item.id}/`;
+}
+
+/** Diapositivas: enlaza directo al .pdf. Apuntes: abre la nota con ?print=1,
+ * que dispara el dialogo "Guardar como PDF" del navegador automaticamente. */
+function downloadHrefFor(item: WeekItem): string {
+  if (item.kind === 'slides' && item.pdfUrl) return item.pdfUrl;
+  return `${hrefFor(item)}?print=1`;
 }
 ---
 
@@ -77,10 +85,10 @@ function hrefFor(item: WeekItem): string {
           ) : (
             <ul class="mt-3 flex flex-col gap-2">
               {week.items.map((item) => (
-                <li>
+                <li class="flex items-stretch gap-2">
                   <a
                     href={hrefFor(item)}
-                    class="flex items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm"
+                    class="flex flex-1 items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm"
                   >
                     <span>
                       <span class="font-medium text-slate-800">{item.title}</span>
@@ -95,6 +103,15 @@ function hrefFor(item: WeekItem): string {
                       />
                       {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
                     </span>
+                  </a>
+                  <a
+                    href={downloadHrefFor(item)}
+                    download={item.kind === 'slides'}
+                    title="Descargar PDF"
+                    aria-label={`Descargar ${item.title} en PDF`}
+                    class="flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-slate-500 transition hover:border-brass-300 hover:text-brass-700"
+                  >
+                    <Icon name="download" class="h-4 w-4" />
                   </a>
                 </li>
               ))}
@@ -113,10 +130,10 @@ function hrefFor(item: WeekItem): string {
           </p>
           <ul class="mt-3 flex flex-col gap-2">
             {unassigned.map((item) => (
-              <li>
+              <li class="flex items-stretch gap-2">
                 <a
                   href={hrefFor(item)}
-                  class="flex items-center justify-between gap-3 rounded-md border border-brass-200 bg-white px-4 py-3 transition hover:border-brass-400 hover:shadow-sm"
+                  class="flex flex-1 items-center justify-between gap-3 rounded-md border border-brass-200 bg-white px-4 py-3 transition hover:border-brass-400 hover:shadow-sm"
                 >
                   <span>
                     <span class="font-medium text-slate-800">{item.title}</span>
@@ -131,6 +148,15 @@ function hrefFor(item: WeekItem): string {
                     />
                     {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
                   </span>
+                </a>
+                <a
+                  href={downloadHrefFor(item)}
+                  download={item.kind === 'slides'}
+                  title="Descargar PDF"
+                  aria-label={`Descargar ${item.title} en PDF`}
+                  class="flex shrink-0 items-center justify-center rounded-md border border-brass-200 bg-white px-3 text-slate-500 transition hover:border-brass-400 hover:text-brass-700"
+                >
+                  <Icon name="download" class="h-4 w-4" />
                 </a>
               </li>
             ))}

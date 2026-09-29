@@ -39,3 +39,26 @@ body {
 .prose :where(strong):not(:where([class~="not-prose"] *)) {
   color: #1e293b;
 }
+
+@media print {
+  #sidebar,
+  #sidebar-toggle,
+  #sidebar-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .lg\:pl-72 {
+    padding-left: 0 !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .prose :where(a):not(:where([class~="not-prose"] *)) {
+    color: inherit;
+    text-decoration: none;
+  }
+}

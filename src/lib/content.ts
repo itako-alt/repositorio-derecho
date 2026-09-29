@@ -16,6 +16,8 @@ export interface WeekItem {
   title: string;
   description?: string;
   kind: ResourceKind;
+  /** URL directa al archivo PDF (solo para items de tipo "slides"). */
+  pdfUrl?: string;
 }
 
 export interface Week {
