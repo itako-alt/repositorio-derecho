@@ -29,7 +29,7 @@ const { Content } = await render(entry);
   <div class="no-print flex items-center justify-between gap-3">
     <a
       href={`/${course.id}/`}
-      class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+      class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
     >
       <Icon name="chevron-left" class="h-4 w-4" />
       Volver a {course.name}
@@ -38,14 +38,14 @@ const { Content } = await render(entry);
     <button
       type="button"
       id="download-pdf"
-      class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brass-300 hover:text-brass-700"
+      class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brass-300 hover:text-brass-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-brass-600 dark:hover:text-brass-400"
     >
       <Icon name="download" class="h-4 w-4" />
       Descargar PDF
     </button>
   </div>
 
-  <article class="prose prose-slate mt-6 max-w-none prose-headings:font-serif prose-headings:font-semibold">
+  <article class="prose prose-slate dark:prose-invert mt-6 max-w-none prose-headings:font-serif prose-headings:font-semibold">
     {!bodyStartsWithH1(entry) && <h1>{title}</h1>}
     {entry.data.description && <p class="lead">{entry.data.description}</p>}
     <Content />

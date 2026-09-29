@@ -220,6 +220,88 @@ const { quizId, bank, mcqCount = 4, fillBlankCount = 3 } = Astro.props;
     font-weight: 600;
     color: #1e293b;
   }
+
+  :global(.dark) .quiz-express {
+    border-color: #5c4520;
+    background: #2a2210;
+  }
+
+  :global(.dark) .quiz-express summary {
+    color: #e6d3a8;
+  }
+
+  :global(.dark) .quiz-hint {
+    color: #d9bd7c;
+  }
+
+  :global(.dark) .quiz-question {
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  :global(.dark) .quiz-question p,
+  :global(.dark) .quiz-fill-sentence,
+  :global(.dark) .quiz-score {
+    color: var(--text);
+  }
+
+  :global(.dark) .quiz-option {
+    color: #cbd5e1;
+  }
+
+  :global(.dark) .quiz-option:hover {
+    background: var(--surface-subtle);
+  }
+
+  :global(.dark) .quiz-option .quiz-letter {
+    color: #d9bd7c;
+  }
+
+  :global(.dark) .quiz-option.is-correct {
+    background: rgba(22, 163, 74, 0.18);
+    color: #86efac;
+  }
+
+  :global(.dark) .quiz-option.is-incorrect {
+    background: rgba(220, 38, 38, 0.18);
+    color: #fca5a5;
+  }
+
+  :global(.dark) .quiz-fill-sentence input {
+    color: var(--text);
+  }
+
+  :global(.dark) .quiz-fill-sentence input.is-correct {
+    color: #86efac;
+  }
+
+  :global(.dark) .quiz-fill-sentence input.is-incorrect {
+    color: #fca5a5;
+  }
+
+  :global(.dark) .quiz-fill-answer {
+    color: #fca5a5;
+  }
+
+  :global(.dark) .quiz-btn {
+    background: var(--surface);
+    border-color: #5c4520;
+    color: #d9bd7c;
+  }
+
+  :global(.dark) .quiz-btn:hover {
+    background: #3d2e16;
+  }
+
+  :global(.dark) .quiz-btn--primary {
+    background: #92702c;
+    border-color: #92702c;
+    color: #fff;
+  }
+
+  :global(.dark) .quiz-btn--primary:hover {
+    background: #745725;
+  }
 </style>
 
 <script>

@@ -53,40 +53,42 @@ function downloadHrefFor(item: WeekItem): string {
   <div class="flex items-center justify-between gap-3">
     <a
       href="/"
-      class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+      class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
     >
       <Icon name="chevron-left" class="h-4 w-4" />
       Volver al inicio
     </a>
     <a
       href={`/${course.id}/imprimir/?print=1`}
-      class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brass-300 hover:text-brass-700"
+      class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brass-300 hover:text-brass-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-brass-600 dark:hover:text-brass-400"
     >
       <Icon name="download" class="h-4 w-4" />
       Descargar curso completo
     </a>
   </div>
 
-  <header class="mt-4 mb-10 border-b border-slate-200 pb-6">
-    <span class="inline-flex h-12 w-12 items-center justify-center rounded-md bg-slate-800">
+  <header class="mt-4 mb-10 border-b border-slate-200 pb-6 dark:border-slate-700">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-md bg-slate-800 dark:bg-slate-700">
       <Icon name={course.icon} class="h-6 w-6 text-brass-400" />
     </span>
-    <h1 class="mt-4 font-serif text-3xl font-semibold tracking-tight text-slate-900">
+    <h1 class="mt-4 font-serif text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
       {course.name}
     </h1>
-    <p class="mt-2 text-slate-600">{course.description}</p>
-    <p class="mt-1 text-sm text-slate-400">
+    <p class="mt-2 text-slate-600 dark:text-slate-400">{course.description}</p>
+    <p class="mt-1 text-sm text-slate-400 dark:text-slate-500">
       Coloca tus apuntes (.md) y diapositivas (.pdf) dentro de{' '}
-      <code class="rounded bg-slate-100 px-1.5 py-0.5">src/content/{course.id}/semana-N/</code>
+      <code class="rounded bg-slate-100 px-1.5 py-0.5 dark:bg-slate-800">
+        src/content/{course.id}/semana-N/
+      </code>
     </p>
 
     <a
       href={`#week-${currentWeek}`}
-      class="mt-4 inline-flex items-center gap-2 rounded-md border border-brass-300 bg-brass-50 px-3 py-2 text-sm font-medium text-brass-800 transition hover:border-brass-400"
+      class="mt-4 inline-flex items-center gap-2 rounded-md border border-brass-300 bg-brass-50 px-3 py-2 text-sm font-medium text-brass-800 transition hover:border-brass-400 dark:border-brass-800 dark:bg-brass-900/30 dark:text-brass-300 dark:hover:border-brass-600"
     >
       <Icon name="calendar-days" class="h-4 w-4" />
       Estás en la Semana {currentWeek} del ciclo ({getWeekDateRange(currentWeek)})
-      <span class="text-brass-600">— ir ahí ↓</span>
+      <span class="text-brass-600 dark:text-brass-400">— ir ahí ↓</span>
     </a>
   </header>
 
@@ -102,16 +104,16 @@ function downloadHrefFor(item: WeekItem): string {
             class:list={[
               'scroll-mt-6 rounded-lg border p-5',
               isCurrent
-                ? 'border-brass-400 bg-brass-50/60 ring-1 ring-brass-300'
+                ? 'border-brass-400 bg-brass-50/60 ring-1 ring-brass-300 dark:border-brass-700 dark:bg-brass-900/20 dark:ring-brass-800'
                 : hasContent
-                  ? 'border-slate-200 bg-white'
-                  : 'border-dashed border-slate-200 bg-slate-50/60',
+                  ? 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800'
+                  : 'border-dashed border-slate-200 bg-slate-50/60 dark:border-slate-700 dark:bg-slate-800/40',
             ]}
           >
             <div class="flex items-center gap-2">
-              <h2 class="font-semibold text-slate-900">{week.label}</h2>
+              <h2 class="font-semibold text-slate-900 dark:text-white">{week.label}</h2>
               {isCurrent && (
-                <span class="inline-flex items-center gap-1 rounded-full bg-brass-600 px-2 py-0.5 text-xs font-medium text-white">
+                <span class="inline-flex items-center gap-1 rounded-full bg-brass-600 px-2 py-0.5 text-xs font-medium text-white dark:bg-brass-700">
                   <Icon name="calendar-days" class="h-3 w-3" />
                   Semana actual
                 </span>
@@ -119,25 +121,25 @@ function downloadHrefFor(item: WeekItem): string {
             </div>
 
             {week.items.length === 0 ? (
-              <p class="mt-1 text-sm text-slate-400">Sin recursos todavia.</p>
+              <p class="mt-1 text-sm text-slate-400 dark:text-slate-500">Sin recursos todavia.</p>
             ) : (
               <ul class="mt-3 flex flex-col gap-2">
                 {week.items.map((item) => (
                   <li class="flex items-stretch gap-2">
                     <a
                       href={hrefFor(item)}
-                      class="flex flex-1 items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm"
+                      class="flex flex-1 items-center justify-between gap-3 rounded-md border border-slate-200 bg-slate-50 px-4 py-3 transition hover:border-brass-300 hover:bg-white hover:shadow-sm dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-brass-600 dark:hover:bg-slate-800"
                     >
                       <span>
-                        <span class="font-medium text-slate-800">{item.title}</span>
+                        <span class="font-medium text-slate-800 dark:text-slate-100">{item.title}</span>
                         {item.description && (
-                          <p class="mt-0.5 text-sm text-slate-500">{item.description}</p>
+                          <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{item.description}</p>
                         )}
                       </span>
-                      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
+                      <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300">
                         <Icon
                           name={item.kind === 'slides' ? 'presentation' : 'file-text'}
-                          class="h-3.5 w-3.5 text-brass-600"
+                          class="h-3.5 w-3.5 text-brass-600 dark:text-brass-400"
                         />
                         {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
                       </span>
@@ -147,7 +149,7 @@ function downloadHrefFor(item: WeekItem): string {
                       download={item.kind === 'slides'}
                       title="Descargar PDF"
                       aria-label={`Descargar ${item.title} en PDF`}
-                      class="flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-slate-500 transition hover:border-brass-300 hover:text-brass-700"
+                      class="flex shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-3 text-slate-500 transition hover:border-brass-300 hover:text-brass-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-brass-600 dark:hover:text-brass-400"
                     >
                       <Icon name="download" class="h-4 w-4" />
                     </a>
@@ -164,9 +166,9 @@ function downloadHrefFor(item: WeekItem): string {
 
     {
       unassigned.length > 0 && (
-        <section class="rounded-lg border border-brass-300 bg-brass-50 p-5">
-          <h2 class="font-semibold text-slate-900">Otros recursos</h2>
-          <p class="mt-1 text-sm text-slate-500">
+        <section class="rounded-lg border border-brass-300 bg-brass-50 p-5 dark:border-brass-800 dark:bg-brass-900/20">
+          <h2 class="font-semibold text-slate-900 dark:text-white">Otros recursos</h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Archivos que no estan dentro de una carpeta <code>semana-N</code>.
           </p>
           <ul class="mt-3 flex flex-col gap-2">
@@ -174,18 +176,18 @@ function downloadHrefFor(item: WeekItem): string {
               <li class="flex items-stretch gap-2">
                 <a
                   href={hrefFor(item)}
-                  class="flex flex-1 items-center justify-between gap-3 rounded-md border border-brass-200 bg-white px-4 py-3 transition hover:border-brass-400 hover:shadow-sm"
+                  class="flex flex-1 items-center justify-between gap-3 rounded-md border border-brass-200 bg-white px-4 py-3 transition hover:border-brass-400 hover:shadow-sm dark:border-brass-800 dark:bg-slate-800 dark:hover:border-brass-600"
                 >
                   <span>
-                    <span class="font-medium text-slate-800">{item.title}</span>
+                    <span class="font-medium text-slate-800 dark:text-slate-100">{item.title}</span>
                     {item.description && (
-                      <p class="mt-0.5 text-sm text-slate-500">{item.description}</p>
+                      <p class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{item.description}</p>
                     )}
                   </span>
-                  <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600">
+                  <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300">
                     <Icon
                       name={item.kind === 'slides' ? 'presentation' : 'file-text'}
-                      class="h-3.5 w-3.5 text-brass-600"
+                      class="h-3.5 w-3.5 text-brass-600 dark:text-brass-400"
                     />
                     {item.kind === 'slides' ? 'Diapositivas' : 'Apunte'}
                   </span>
@@ -195,7 +197,7 @@ function downloadHrefFor(item: WeekItem): string {
                   download={item.kind === 'slides'}
                   title="Descargar PDF"
                   aria-label={`Descargar ${item.title} en PDF`}
-                  class="flex shrink-0 items-center justify-center rounded-md border border-brass-200 bg-white px-3 text-slate-500 transition hover:border-brass-400 hover:shadow-sm"
+                  class="flex shrink-0 items-center justify-center rounded-md border border-brass-200 bg-white px-3 text-slate-500 transition hover:border-brass-400 hover:shadow-sm dark:border-brass-800 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-brass-600"
                 >
                   <Icon name="download" class="h-4 w-4" />
                 </a>

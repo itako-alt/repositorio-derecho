@@ -22,7 +22,10 @@ function formatDate(iso: string): string {
       return (
         <section class="attendance-card" data-course={course.courseCode}>
           <header>
-            <p class="attendance-card__code" style={`color:${color.text}`}>
+            <p
+              class="attendance-card__code"
+              style={`--course-color:${color.text}; --course-color-dark:${color.darkText}`}
+            >
               {course.courseCode}
             </p>
             <h2 class="attendance-card__name">{course.courseName}</h2>
@@ -113,6 +116,11 @@ function formatDate(iso: string): string {
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.04em;
+    color: var(--course-color);
+  }
+
+  :global(.dark) .attendance-card__code {
+    color: var(--course-color-dark);
   }
 
   .attendance-card__name {
@@ -238,6 +246,63 @@ function formatDate(iso: string): string {
     background: #fee2e2;
     border-color: #fca5a5;
     color: #991b1b;
+  }
+
+  :global(.dark) .attendance-card {
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  :global(.dark) .attendance-card__name {
+    color: #f1f5f9;
+  }
+
+  :global(.dark) .attendance-bar__track {
+    background: #334155;
+  }
+
+  :global(.dark) .attendance-bar span[data-stat] {
+    color: var(--text);
+  }
+
+  :global(.dark) .attendance-bar__label {
+    color: #64748b;
+  }
+
+  :global(.dark) .attendance-card__status {
+    color: #cbd5e1;
+  }
+
+  :global(.dark) .attendance-table-wrap {
+    border-top-color: var(--border-subtle);
+  }
+
+  :global(.dark) .attendance-table th {
+    background: var(--surface-subtle);
+    color: var(--text-muted);
+  }
+
+  :global(.dark) .attendance-table td {
+    border-top-color: var(--border-subtle);
+    color: #cbd5e1;
+  }
+
+  :global(.dark) .attendance-toggle {
+    border-color: var(--border);
+    background: var(--surface-subtle);
+    color: #64748b;
+  }
+
+  :global(.dark) .attendance-toggle[data-state='A'] {
+    background: rgba(22, 163, 74, 0.18);
+    border-color: #16a34a;
+    color: #86efac;
+  }
+
+  :global(.dark) .attendance-toggle[data-state='F'] {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: #dc2626;
+    color: #fca5a5;
   }
 </style>
 

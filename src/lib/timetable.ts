@@ -24,14 +24,65 @@ export interface ClassSession {
   color: string;
 }
 
+interface CourseColor {
+  bg: string;
+  border: string;
+  text: string;
+  darkBg: string;
+  darkBorder: string;
+  darkText: string;
+}
+
 /** Un color por curso, en tonos suaves consistentes con la paleta del sitio. */
-export const COURSE_COLORS: Record<string, { bg: string; border: string; text: string }> = {
-  'DERE-1003': { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af' }, // azul
-  'DERE-1005': { bg: '#fef2f2', border: '#fca5a5', text: '#991b1b' }, // rojo
-  'DERE-1033': { bg: '#f0fdf4', border: '#86efac', text: '#166534' }, // verde
-  'HUMA-1173': { bg: '#faf5ff', border: '#d8b4fe', text: '#6b21a8' }, // violeta
-  'HUMA-1176': { bg: '#fffbeb', border: '#fcd34d', text: '#92400e' }, // ambar
-  'HUMA-1177': { bg: '#f0f9ff', border: '#7dd3fc', text: '#0c4a6e' }, // celeste
+export const COURSE_COLORS: Record<string, CourseColor> = {
+  'DERE-1003': {
+    bg: '#eff6ff',
+    border: '#93c5fd',
+    text: '#1e40af',
+    darkBg: '#1e2f4d',
+    darkBorder: '#3b5f94',
+    darkText: '#93c5fd',
+  }, // azul
+  'DERE-1005': {
+    bg: '#fef2f2',
+    border: '#fca5a5',
+    text: '#991b1b',
+    darkBg: '#3f2323',
+    darkBorder: '#7a3a3a',
+    darkText: '#fca5a5',
+  }, // rojo
+  'DERE-1033': {
+    bg: '#f0fdf4',
+    border: '#86efac',
+    text: '#166534',
+    darkBg: '#1c3527',
+    darkBorder: '#356b46',
+    darkText: '#86efac',
+  }, // verde
+  'HUMA-1173': {
+    bg: '#faf5ff',
+    border: '#d8b4fe',
+    text: '#6b21a8',
+    darkBg: '#332140',
+    darkBorder: '#6a4382',
+    darkText: '#d8b4fe',
+  }, // violeta
+  'HUMA-1176': {
+    bg: '#fffbeb',
+    border: '#fcd34d',
+    text: '#92400e',
+    darkBg: '#3d3011',
+    darkBorder: '#7a611f',
+    darkText: '#fcd34d',
+  }, // ambar
+  'HUMA-1177': {
+    bg: '#f0f9ff',
+    border: '#7dd3fc',
+    text: '#0c4a6e',
+    darkBg: '#173445',
+    darkBorder: '#2f6786',
+    darkText: '#7dd3fc',
+  }, // celeste
 };
 
 export const CLASS_SESSIONS: ClassSession[] = [

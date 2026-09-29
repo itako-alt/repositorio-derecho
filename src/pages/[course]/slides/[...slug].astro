@@ -26,13 +26,13 @@ const title = titleFromFilename(asset.filename);
 <Layout title={`${title} - ${course.name}`}>
   <a
     href={`/${course.id}/`}
-    class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+    class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
   >
     <Icon name="chevron-left" class="h-4 w-4" />
     Volver a {course.name}
   </a>
 
-  <h1 class="mt-4 mb-6 font-serif text-2xl font-semibold tracking-tight text-slate-900">
+  <h1 class="mt-4 mb-6 font-serif text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
     {title}
   </h1>
 

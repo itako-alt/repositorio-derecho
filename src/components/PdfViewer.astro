@@ -31,8 +31,8 @@ const { src } = Astro.props;
     flex-direction: column;
     gap: 0.75rem;
     border-radius: 0.5rem;
-    border: 1px solid #e2e8f0;
-    background: #fff;
+    border: 1px solid var(--border);
+    background: var(--surface);
     padding: 1rem;
   }
 
@@ -49,7 +49,7 @@ const { src } = Astro.props;
     justify-content: center;
     min-height: 200px;
     border-radius: 0.5rem;
-    background: #f8fafc;
+    background: var(--surface-subtle);
     overflow: auto;
   }
 
@@ -60,7 +60,7 @@ const { src } = Astro.props;
 
   .pdf-viewer__status {
     font-size: 0.875rem;
-    color: #64748b;
+    color: var(--text-muted);
   }
 
   .pdf-viewer__canvas {
@@ -81,7 +81,7 @@ const { src } = Astro.props;
     min-width: 4.5rem;
     text-align: center;
     font-size: 0.875rem;
-    color: #475569;
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
 
@@ -92,9 +92,9 @@ const { src } = Astro.props;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 9999px;
-    border: 1px solid #e2e8f0;
-    background: #fff;
-    color: #1e293b;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
     font-size: 1.1rem;
     line-height: 1;
     cursor: pointer;
@@ -105,6 +105,12 @@ const { src } = Astro.props;
     background: #faf6ee;
     border-color: #c6a252;
     color: #745725;
+  }
+
+  :global(.dark) .pdf-viewer__btn:hover:not(:disabled) {
+    background: #3d2e16;
+    border-color: #92702c;
+    color: #d9bd7c;
   }
 
   .pdf-viewer__btn:disabled {
