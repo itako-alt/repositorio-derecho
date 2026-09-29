@@ -72,6 +72,32 @@ function isActiveCourse(courseId: string): boolean {
       Inicio
     </a>
 
+    <a
+      href="/horario/"
+      class:list={[
+        'mt-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+        path === '/horario/'
+          ? 'bg-slate-700/60 text-white'
+          : 'text-slate-300 hover:bg-slate-700/40 hover:text-white',
+      ]}
+    >
+      <Icon name="calendar-days" class="h-4 w-4 text-brass-400" />
+      Horario
+    </a>
+
+    <a
+      href="/asistencia/"
+      class:list={[
+        'mt-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+        path === '/asistencia/'
+          ? 'bg-slate-700/60 text-white'
+          : 'text-slate-300 hover:bg-slate-700/40 hover:text-white',
+      ]}
+    >
+      <Icon name="clipboard-check" class="h-4 w-4 text-brass-400" />
+      Asistencia
+    </a>
+
     <p class="mt-6 mb-2 px-3 text-xs font-semibold tracking-[0.15em] text-slate-500 uppercase">
       Cursos
     </p>

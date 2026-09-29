@@ -1,8 +1,10 @@
 import { TOTAL_WEEKS } from './content';
 
 // Segun el silabo (esquema_silabo_dp3.md): inicio de ciclo 31/08/2026,
-// Semana 1 = 31 ago - 6 sep, cada semana siguiente son 7 dias mas.
-const CYCLE_START = new Date(2026, 7, 31); // mes 7 = agosto (0-indexado)
+// fin de ciclo 23/12/2026, Semana 1 = 31 ago - 6 sep, cada semana siguiente
+// son 7 dias mas.
+export const CYCLE_START = new Date(2026, 7, 31); // mes 7 = agosto (0-indexado)
+export const CYCLE_END = new Date(2026, 11, 23); // mes 11 = diciembre
 const MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
 
 /** Numero de semana del ciclo (1..TOTAL_WEEKS) para una fecha dada. */

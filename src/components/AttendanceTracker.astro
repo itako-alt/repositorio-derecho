@@ -1,0 +1,345 @@
+---
+import Icon from './Icon.astro';
+import { COURSE_COLORS } from '../lib/timetable';
+import type { CourseAttendance } from '../lib/attendance';
+
+interface Props {
+  courses: CourseAttendance[];
+}
+
+const { courses } = Astro.props;
+
+const dateFormatter = new Intl.DateTimeFormat('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+function formatDate(iso: string): string {
+  return dateFormatter.format(new Date(`${iso}T00:00:00`));
+}
+---
+
+<div class="attendance-grid not-prose">
+  {
+    courses.map((course) => {
+      const color = COURSE_COLORS[course.courseCode];
+      return (
+        <section class="attendance-card" data-course={course.courseCode}>
+          <header>
+            <p class="attendance-card__code" style={`color:${color.text}`}>
+              {course.courseCode}
+            </p>
+            <h2 class="attendance-card__name">{course.courseName}</h2>
+          </header>
+
+          <div class="attendance-card__stats">
+            <div class="attendance-bar">
+              <div class="attendance-bar__track">
+                <div class="attendance-bar__fill attendance-bar__fill--ok" data-fill="asistencia" style="width:0%" />
+              </div>
+              <span data-stat="asistencia-pct">—</span>
+              <span class="attendance-bar__label">Asistencia</span>
+            </div>
+            <div class="attendance-bar">
+              <div class="attendance-bar__track">
+                <div class="attendance-bar__fill attendance-bar__fill--bad" data-fill="faltas" style="width:0%" />
+              </div>
+              <span data-stat="faltas-pct">—</span>
+              <span class="attendance-bar__label">Faltas</span>
+            </div>
+          </div>
+
+          <p class="attendance-card__status" data-status>
+            <span class="attendance-card__status-dot" data-status-dot />
+            <span data-status-label>—</span>
+          </p>
+
+          <script
+            type="application/json"
+            class="attendance-data"
+            set:html={JSON.stringify(course.rows)}
+          />
+
+          <div class="attendance-table-wrap">
+            <table class="attendance-table">
+              <thead>
+                <tr>
+                  <th>NRC</th>
+                  <th>Sesión</th>
+                  <th>Fecha</th>
+                  <th>Asistencia</th>
+                </tr>
+              </thead>
+              <tbody data-rows>
+                {course.rows.map((row, i) => (
+                  <tr data-row-index={i}>
+                    <td>{row.nrc}</td>
+                    <td>
+                      {row.type}
+                      {row.room && ` · ${row.room}`}
+                    </td>
+                    <td>{formatDate(row.date)}</td>
+                    <td>
+                      <button type="button" class="attendance-toggle" data-toggle={i} data-state="">
+                        —
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      );
+    })
+  }
+</div>
+
+<style>
+  .attendance-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+
+  .attendance-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .attendance-card__code {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .attendance-card__name {
+    margin: 0.1rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .attendance-card__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .attendance-bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .attendance-bar__track {
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: #f1f5f9;
+    overflow: hidden;
+  }
+
+  .attendance-bar__fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.2s;
+  }
+
+  .attendance-bar__fill--ok {
+    background: #16a34a;
+  }
+
+  .attendance-bar__fill--bad {
+    background: #ea580c;
+  }
+
+  .attendance-bar span[data-stat] {
+    font-weight: 700;
+    color: #1e293b;
+    min-width: 2.4rem;
+    text-align: right;
+  }
+
+  .attendance-bar__label {
+    color: #94a3b8;
+  }
+
+  .attendance-card__status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .attendance-card__status-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: #94a3b8;
+  }
+
+  .attendance-table-wrap {
+    max-height: 13rem;
+    overflow-y: auto;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+  }
+
+  .attendance-table th {
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    text-align: left;
+    padding: 0.4rem 0.5rem;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .attendance-table td {
+    padding: 0.35rem 0.5rem;
+    border-top: 1px solid #f1f5f9;
+    color: #334155;
+  }
+
+  .attendance-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 1.5rem;
+    border-radius: 0.3rem;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .attendance-toggle[data-state='A'] {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+  }
+
+  .attendance-toggle[data-state='F'] {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+</style>
+
+<script>
+  interface AttendanceRow {
+    nrc: string;
+    type: string;
+    room?: string;
+    date: string;
+    seed: 'A' | 'F' | null;
+  }
+
+  type Mark = 'A' | 'F' | null;
+  const NEXT: Record<string, Mark> = { null: 'A', A: 'F', F: null };
+
+  function storageKey(nrc: string, date: string): string {
+    return `attendance:${nrc}:${date}`;
+  }
+
+  function readMark(row: AttendanceRow): Mark {
+    try {
+      const stored = localStorage.getItem(storageKey(row.nrc, row.date));
+      if (stored === 'A' || stored === 'F') return stored;
+      if (stored === 'null') return null;
+    } catch {}
+    return row.seed;
+  }
+
+  function writeMark(row: AttendanceRow, mark: Mark) {
+    try {
+      const key = storageKey(row.nrc, row.date);
+      if (mark) localStorage.setItem(key, mark);
+      else localStorage.setItem(key, 'null');
+    } catch {}
+  }
+
+  function attendanceStatus(faultPct: number): { cls: string; label: string; color: string } {
+    if (faultPct >= 30) return { cls: 'blocked', label: 'Inhabilitado', color: '#dc2626' };
+    if (faultPct >= 25) return { cls: 'warning', label: 'En observación', color: '#ea580c' };
+    return { cls: 'ok', label: 'No inhabilitado', color: '#16a34a' };
+  }
+
+  class AttendanceCard {
+    root: HTMLElement;
+    rows: AttendanceRow[];
+    marks: Mark[];
+
+    constructor(root: HTMLElement) {
+      this.root = root;
+      const dataEl = root.querySelector<HTMLScriptElement>('.attendance-data')!;
+      this.rows = JSON.parse(dataEl.textContent || '[]');
+      this.marks = this.rows.map((r) => readMark(r));
+
+      root.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.toggle);
+          const current = this.marks[i];
+          const next = NEXT[current === null ? 'null' : current];
+          this.marks[i] = next;
+          writeMark(this.rows[i], next);
+          this.renderButton(btn, next);
+          this.renderStats();
+        });
+      });
+
+      this.marks.forEach((mark, i) => {
+        const btn = root.querySelector<HTMLButtonElement>(`[data-toggle="${i}"]`);
+        if (btn) this.renderButton(btn, mark);
+      });
+
+      this.renderStats();
+    }
+
+    renderButton(btn: HTMLButtonElement, mark: Mark) {
+      btn.dataset.state = mark ?? '';
+      btn.textContent = mark ?? '—';
+    }
+
+    renderStats() {
+      const marked = this.marks.filter((m): m is 'A' | 'F' => m !== null);
+      const total = marked.length;
+      const faltas = marked.filter((m) => m === 'F').length;
+      const asistencias = total - faltas;
+      const asistPct = total ? Math.round((asistencias / total) * 100) : 0;
+      const faltasPct = total ? Math.round((faltas / total) * 100) : 0;
+
+      const asistFill = this.root.querySelector<HTMLElement>('[data-fill="asistencia"]');
+      const faltasFill = this.root.querySelector<HTMLElement>('[data-fill="faltas"]');
+      const asistLabel = this.root.querySelector('[data-stat="asistencia-pct"]');
+      const faltasLabel = this.root.querySelector('[data-stat="faltas-pct"]');
+      if (asistFill) asistFill.style.width = `${asistPct}%`;
+      if (faltasFill) faltasFill.style.width = `${faltasPct}%`;
+      if (asistLabel) asistLabel.textContent = total ? `${asistPct}%` : '—';
+      if (faltasLabel) faltasLabel.textContent = total ? `${faltasPct}%` : '—';
+
+      const status = attendanceStatus(faltasPct);
+      const dot = this.root.querySelector<HTMLElement>('[data-status-dot]');
+      const label = this.root.querySelector('[data-status-label]');
+      if (dot) dot.style.background = total ? status.color : '#94a3b8';
+      if (label) label.textContent = total ? status.label : 'Sin marcar todavía';
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('.attendance-card').forEach((el) => new AttendanceCard(el));
+</script>
