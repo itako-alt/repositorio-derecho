@@ -5,6 +5,10 @@ const courseSchema = z.object({
   title: z.string().optional(),
   description: z.string().optional(),
   date: z.coerce.date().optional(),
+  /** "apunte" (por defecto) o "transcripcion" de una clase grabada. */
+  kind: z.enum(['apunte', 'transcripcion']).optional().default('apunte'),
+  /** Solo relevante para transcripciones: a que sesion corresponde. */
+  session: z.enum(['teoria', 'practica']).optional(),
 });
 
 const quizSchema = z.object({

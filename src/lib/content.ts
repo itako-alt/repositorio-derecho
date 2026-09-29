@@ -52,6 +52,47 @@ export function extractWeekNumber(folder: string): number | null {
   return n >= 1 && n <= TOTAL_WEEKS ? n : null;
 }
 
+export type TranscriptSession = 'teoria' | 'practica';
+
+export interface TranscriptEntry {
+  id: string;
+  title: string;
+}
+
+export interface WeekTranscripts {
+  teoria?: TranscriptEntry;
+  practica?: TranscriptEntry;
+}
+
+interface TranscriptSource extends CourseEntry {
+  data: CourseEntry['data'] & { kind?: string; session?: TranscriptSession };
+}
+
+/**
+ * De todas las entradas de una coleccion, separa las que son transcripciones
+ * de clase (`kind: transcripcion` en el frontmatter) y las agrupa por
+ * semana y sesion (teoria/practica).
+ */
+export function groupTranscriptsByWeek(entries: TranscriptSource[]): Map<number, WeekTranscripts> {
+  const byWeek = new Map<number, WeekTranscripts>();
+
+  for (const entry of entries) {
+    if (entry.data.kind !== 'transcripcion') continue;
+
+    const segments = entry.id.split('/');
+    const weekNumber = segments.length > 1 ? extractWeekNumber(segments[0]) : null;
+    if (!weekNumber) continue;
+
+    const item: TranscriptEntry = { id: entry.id, title: resolveTitle(entry) };
+    const bucket = byWeek.get(weekNumber) ?? {};
+    if (entry.data.session === 'teoria') bucket.teoria = item;
+    else if (entry.data.session === 'practica') bucket.practica = item;
+    byWeek.set(weekNumber, bucket);
+  }
+
+  return byWeek;
+}
+
 /**
  * Agrupa una lista mixta de recursos (notas .md y diapositivas .pdf) en 16
  * semanas segun la subcarpeta "semana-N" en la que viven. Los recursos que
