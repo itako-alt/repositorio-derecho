@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { courses, getCourse } from '../../lib/courses';
+import { resolveTitle, extractWeekNumber, bodyStartsWithH1 } from '../../lib/content';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { course: course.id } }));
+}
+
+const { course: courseId } = Astro.params;
+const course = getCourse(courseId)!;
+
+const entries = await getCollection(course.id);
+
+function weekOf(entry: (typeof entries)[number]): number | null {
+  const segments = entry.id.split('/');
+  return segments.length > 1 ? extractWeekNumber(segments[0]) : null;
+}
+
+const sorted = [...entries].sort((a, b) => {
+  const wa = weekOf(a) ?? 999;
+  const wb = weekOf(b) ?? 999;
+  if (wa !== wb) return wa - wb;
+  return resolveTitle(a).localeCompare(resolveTitle(b));
+});
+
+const sections = await Promise.all(
+  sorted.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content, title: resolveTitle(entry), week: weekOf(entry) };
+  }),
+);
+---
+
+<Layout title={`Curso completo - ${course.name}`}>
+  <div class="no-print flex items-center justify-between gap-3">
+    <a
+      href={`/${course.id}/`}
+      class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+    >
+      <Icon name="chevron-left" class="h-4 w-4" />
+      Volver a {course.name}
+    </a>
+    <button
+      type="button"
+      id="download-pdf"
+      class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brass-300 hover:text-brass-700"
+    >
+      <Icon name="download" class="h-4 w-4" />
+      Descargar PDF
+    </button>
+  </div>
+
+  <header class="no-print mt-4 mb-8">
+    <h1 class="font-serif text-2xl font-semibold tracking-tight text-slate-900">
+      Curso completo — {course.name}
+    </h1>
+    <p class="mt-1 text-sm text-slate-500">
+      {sections.length} apunte{sections.length === 1 ? '' : 's'} unidos en un solo documento, listo
+      para imprimir o guardar como PDF para repasar offline.
+    </p>
+  </header>
+
+  {
+    sections.length === 0 ? (
+      <p class="text-slate-500">Todavia no hay apuntes en este curso.</p>
+    ) : (
+      <div class="flex flex-col">
+        {sections.map((section, i) => {
+          const { Content } = section;
+          return (
+            <article
+              class:list={[
+                'prose prose-slate max-w-none py-6 prose-headings:font-serif prose-headings:font-semibold',
+                i > 0 && 'print-section-break',
+              ]}
+            >
+              <p class="not-prose text-xs font-semibold tracking-wide text-brass-600 uppercase">
+                {section.week ? `Semana ${section.week}` : 'Sin semana asignada'}
+              </p>
+              {!bodyStartsWithH1(section.entry) && <h1>{section.title}</h1>}
+              {section.entry.data.description && <p class="lead">{section.entry.data.description}</p>}
+              <Content />
+            </article>
+          );
+        })}
+      </div>
+    )
+  }
+</Layout>
+
+<script>
+  document.getElementById('download-pdf')?.addEventListener('click', () => window.print());
+
+  if (new URLSearchParams(location.search).get('print') === '1') {
+    window.print();
+  }
+</script>

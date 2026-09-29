@@ -39,6 +39,12 @@ export function resolveTitle(entry: CourseEntry): string {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
+/** true si la primera linea no vacia del body ya es un H1 (para no duplicar el titulo). */
+export function bodyStartsWithH1(entry: CourseEntry): boolean {
+  const firstLine = (entry.body ?? '').trimStart().split('\n', 1)[0] ?? '';
+  return /^#\s+/.test(firstLine);
+}
+
 export function extractWeekNumber(folder: string): number | null {
   const match = folder.match(/^semana-0*(\d{1,2})$/i);
   if (!match) return null;

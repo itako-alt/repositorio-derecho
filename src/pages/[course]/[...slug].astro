@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { getCourse } from '../../lib/courses';
-import { resolveTitle } from '../../lib/content';
+import { resolveTitle, bodyStartsWithH1 } from '../../lib/content';
 
 export async function getStaticPaths() {
   const ids = ['derecho-civil-2', 'derecho-penal-3', 'filosofia-del-derecho'] as const;
@@ -46,7 +46,7 @@ const { Content } = await render(entry);
   </div>
 
   <article class="prose prose-slate mt-6 max-w-none prose-headings:font-serif prose-headings:font-semibold">
-    {entry.data.title && <h1>{entry.data.title}</h1>}
+    {!bodyStartsWithH1(entry) && <h1>{title}</h1>}
     {entry.data.description && <p class="lead">{entry.data.description}</p>}
     <Content />
   </article>

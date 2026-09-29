@@ -8,6 +8,7 @@ import { groupResourcesByWeek, resolveTitle } from '../../lib/content';
 import type { WeekItem } from '../../lib/content';
 import { getPdfAssets, titleFromFilename } from '../../lib/pdfs';
 import { getQuizzesByWeek } from '../../lib/quiz';
+import { getCurrentWeekNumber, getWeekDateRange } from '../../lib/schedule';
 
 export function getStaticPaths() {
   return courses.map((course) => ({ params: { course: course.id } }));
@@ -33,6 +34,7 @@ const pdfItems: WeekItem[] = getPdfAssets(course.id).map((asset) => ({
 }));
 
 const { weeks, unassigned } = groupResourcesByWeek([...noteItems, ...pdfItems]);
+const currentWeek = getCurrentWeekNumber();
 
 function hrefFor(item: WeekItem): string {
   const base = item.kind === 'slides' ? `/${course.id}/slides` : `/${course.id}`;
@@ -48,13 +50,22 @@ function downloadHrefFor(item: WeekItem): string {
 ---
 
 <Layout title={`${course.name} - Mi Segunda Memoria`}>
-  <a
-    href="/"
-    class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
-  >
-    <Icon name="chevron-left" class="h-4 w-4" />
-    Volver al inicio
-  </a>
+  <div class="flex items-center justify-between gap-3">
+    <a
+      href="/"
+      class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800"
+    >
+      <Icon name="chevron-left" class="h-4 w-4" />
+      Volver al inicio
+    </a>
+    <a
+      href={`/${course.id}/imprimir/?print=1`}
+      class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brass-300 hover:text-brass-700"
+    >
+      <Icon name="download" class="h-4 w-4" />
+      Descargar curso completo
+    </a>
+  </div>
 
   <header class="mt-4 mb-10 border-b border-slate-200 pb-6">
     <span class="inline-flex h-12 w-12 items-center justify-center rounded-md bg-slate-800">
@@ -68,6 +79,15 @@ function downloadHrefFor(item: WeekItem): string {
       Coloca tus apuntes (.md) y diapositivas (.pdf) dentro de{' '}
       <code class="rounded bg-slate-100 px-1.5 py-0.5">src/content/{course.id}/semana-N/</code>
     </p>
+
+    <a
+      href={`#week-${currentWeek}`}
+      class="mt-4 inline-flex items-center gap-2 rounded-md border border-brass-300 bg-brass-50 px-3 py-2 text-sm font-medium text-brass-800 transition hover:border-brass-400"
+    >
+      <Icon name="calendar-days" class="h-4 w-4" />
+      Estás en la Semana {currentWeek} del ciclo ({getWeekDateRange(currentWeek)})
+      <span class="text-brass-600">— ir ahí ↓</span>
+    </a>
   </header>
 
   <div class="flex flex-col gap-3">
@@ -75,14 +95,28 @@ function downloadHrefFor(item: WeekItem): string {
       weeks.map((week) => {
         const quiz = quizByWeek.get(week.number);
         const hasContent = week.items.length > 0 || quiz;
+        const isCurrent = week.number === currentWeek;
         return (
           <section
+            id={`week-${week.number}`}
             class:list={[
-              'rounded-lg border p-5',
-              hasContent ? 'border-slate-200 bg-white' : 'border-dashed border-slate-200 bg-slate-50/60',
+              'scroll-mt-6 rounded-lg border p-5',
+              isCurrent
+                ? 'border-brass-400 bg-brass-50/60 ring-1 ring-brass-300'
+                : hasContent
+                  ? 'border-slate-200 bg-white'
+                  : 'border-dashed border-slate-200 bg-slate-50/60',
             ]}
           >
-            <h2 class="font-semibold text-slate-900">{week.label}</h2>
+            <div class="flex items-center gap-2">
+              <h2 class="font-semibold text-slate-900">{week.label}</h2>
+              {isCurrent && (
+                <span class="inline-flex items-center gap-1 rounded-full bg-brass-600 px-2 py-0.5 text-xs font-medium text-white">
+                  <Icon name="calendar-days" class="h-3 w-3" />
+                  Semana actual
+                </span>
+              )}
+            </div>
 
             {week.items.length === 0 ? (
               <p class="mt-1 text-sm text-slate-400">Sin recursos todavia.</p>
@@ -161,7 +195,7 @@ function downloadHrefFor(item: WeekItem): string {
                   download={item.kind === 'slides'}
                   title="Descargar PDF"
                   aria-label={`Descargar ${item.title} en PDF`}
-                  class="flex shrink-0 items-center justify-center rounded-md border border-brass-200 bg-white px-3 text-slate-500 transition hover:border-brass-400 hover:text-brass-700"
+                  class="flex shrink-0 items-center justify-center rounded-md border border-brass-200 bg-white px-3 text-slate-500 transition hover:border-brass-400 hover:shadow-sm"
                 >
                   <Icon name="download" class="h-4 w-4" />
                 </a>
