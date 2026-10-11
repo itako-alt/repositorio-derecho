@@ -1,0 +1,185 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  course: string;
+  week: number;
+}
+
+const { course, week } = Astro.props;
+---
+
+<details class="upload-form not-prose" data-upload-form data-course={course} data-week={week}>
+  <summary>
+    <Icon name="upload" class="h-4 w-4 text-brass-600 dark:text-brass-400" />
+    Adjuntar archivo
+  </summary>
+
+  <form class="upload-body" data-form>
+    <label class="upload-dropzone" data-dropzone>
+      <input type="file" name="file" accept=".md,.pdf" required data-file-input />
+      <span data-file-label>Elige un .md o .pdf (máx. 4 MB)</span>
+    </label>
+
+    <button type="submit" class="upload-btn" data-submit>
+      <Icon name="upload" class="h-3.5 w-3.5" />
+      Subir y guardar en GitHub
+    </button>
+
+    <p class="upload-status" data-status hidden></p>
+  </form>
+</details>
+
+<style>
+  .upload-form {
+    margin-top: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+  }
+
+  .upload-form summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .upload-form summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .upload-body {
+    padding: 0 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .upload-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--border);
+    border-radius: 0.4rem;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: var(--surface);
+  }
+
+  .upload-dropzone input {
+    display: none;
+  }
+
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 0.375rem;
+    border: 1px solid #92702c;
+    background: #92702c;
+    color: #fff;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .upload-btn:hover:not(:disabled) {
+    background: #745725;
+  }
+
+  .upload-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .upload-status {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  .upload-status[data-tone='ok'] {
+    color: #16a34a;
+  }
+
+  .upload-status[data-tone='error'] {
+    color: #dc2626;
+  }
+
+  :global(.dark) .upload-status[data-tone='ok'] {
+    color: #86efac;
+  }
+
+  :global(.dark) .upload-status[data-tone='error'] {
+    color: #fca5a5;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-upload-form]').forEach((root) => {
+    const course = root.dataset.course!;
+    const week = root.dataset.week!;
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-file-input]')!;
+    const fileLabel = root.querySelector<HTMLElement>('[data-file-label]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      fileLabel.textContent = file ? file.name : 'Elige un .md o .pdf (máx. 4 MB)';
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = fileInput.files?.[0];
+      if (!file) return;
+
+      if (file.size > 4 * 1024 * 1024) {
+        status.hidden = false;
+        status.dataset.tone = 'error';
+        status.textContent = `El archivo pesa ${(file.size / 1024 / 1024).toFixed(1)} MB; el limite es 4 MB.`;
+        return;
+      }
+
+      const data = new FormData();
+      data.set('file', file);
+      data.set('course', course);
+      data.set('week', week);
+
+      submitBtn.disabled = true;
+      status.hidden = false;
+      status.dataset.tone = '';
+      status.textContent = 'Subiendo...';
+
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: data, credentials: 'include' });
+        const result = await res.json();
+        if (res.ok && result.ok) {
+          status.dataset.tone = 'ok';
+          status.textContent = 'Listo. Aparecerá en el sitio en ~1 minuto (se está desplegando).';
+          form.reset();
+          fileLabel.textContent = 'Elige un .md o .pdf (máx. 4 MB)';
+        } else {
+          status.dataset.tone = 'error';
+          status.textContent = result.error ?? 'No se pudo subir el archivo.';
+        }
+      } catch {
+        status.dataset.tone = 'error';
+        status.textContent = 'Error de conexión. Intenta de nuevo.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  });
+</script>

@@ -1,26 +1,24 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { getCourse } from '../../lib/courses';
 import { resolveTitle, bodyStartsWithH1 } from '../../lib/content';
+import type { Course } from '../../lib/courses';
 
-export async function getStaticPaths() {
-  const ids = ['derecho-civil-2', 'derecho-penal-3', 'filosofia-del-derecho'] as const;
-  const paths = [];
+const { course: courseId, slug } = Astro.params;
+const course = getCourse(courseId ?? '');
 
-  for (const id of ids) {
-    const entries = await getCollection(id);
-    for (const entry of entries) {
-      paths.push({ params: { course: id, slug: entry.id }, props: { entry } });
-    }
-  }
-
-  return paths;
+if (!course || !slug) {
+  return new Response(null, { status: 404 });
 }
 
-const { entry } = Astro.props;
-const course = getCourse(entry.collection)!;
+const entry = await getEntry(course.id as Course['id'], slug);
+
+if (!entry) {
+  return new Response(null, { status: 404 });
+}
+
 const title = resolveTitle(entry);
 const { Content } = await render(entry);
 ---

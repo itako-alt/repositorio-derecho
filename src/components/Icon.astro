@@ -9,7 +9,7 @@ const { name, class: className = 'h-5 w-5' } = Astro.props;
 // Lista explicita para no empaquetar los +1500 iconos de lucide-static.
 // Si usas un icono nuevo en el sitio, agregalo aqui.
 const icons = import.meta.glob(
-  '/node_modules/lucide-static/icons/{menu,x,home,scale,briefcase,landmark,chevron-left,chevron-right,file-text,presentation,download,pencil-line,refresh-cw,calendar-days,clipboard-check,sun,moon,mic}.svg',
+  '/node_modules/lucide-static/icons/{menu,x,home,scale,briefcase,landmark,chevron-left,chevron-right,file-text,presentation,download,pencil-line,refresh-cw,calendar-days,clipboard-check,sun,moon,mic,upload}.svg',
   { eager: true, query: '?raw', import: 'default' },
 ) as Record<string, string>;
 

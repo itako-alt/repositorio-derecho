@@ -2,24 +2,22 @@
 import Layout from '../../../layouts/Layout.astro';
 import PdfViewer from '../../../components/PdfViewer.astro';
 import Icon from '../../../components/Icon.astro';
-import { courses, getCourse } from '../../../lib/courses';
+import { getCourse } from '../../../lib/courses';
 import { getPdfAssets, titleFromFilename } from '../../../lib/pdfs';
-import type { PdfAsset } from '../../../lib/pdfs';
 
-export function getStaticPaths() {
-  const paths: { params: { course: string; slug: string }; props: { asset: PdfAsset } }[] = [];
+const { course: courseId, slug } = Astro.params;
+const course = getCourse(courseId ?? '');
 
-  for (const course of courses) {
-    for (const asset of getPdfAssets(course.id)) {
-      paths.push({ params: { course: course.id, slug: asset.id }, props: { asset } });
-    }
-  }
-
-  return paths;
+if (!course || !slug) {
+  return new Response(null, { status: 404 });
 }
 
-const { asset } = Astro.props;
-const course = getCourse(asset.course)!;
+const asset = getPdfAssets(course.id).find((item) => item.id === slug);
+
+if (!asset) {
+  return new Response(null, { status: 404 });
+}
+
 const title = titleFromFilename(asset.filename);
 ---
 

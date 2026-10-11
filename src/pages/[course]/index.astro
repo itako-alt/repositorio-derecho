@@ -3,19 +3,20 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import QuizExpress from '../../components/QuizExpress.astro';
-import { courses, getCourse } from '../../lib/courses';
+import UploadForm from '../../components/UploadForm.astro';
+import { getCourse } from '../../lib/courses';
 import { groupResourcesByWeek, groupTranscriptsByWeek, resolveTitle } from '../../lib/content';
 import type { WeekItem } from '../../lib/content';
 import { getPdfAssets, titleFromFilename } from '../../lib/pdfs';
 import { getQuizzesByWeek } from '../../lib/quiz';
 import { getCurrentWeekNumber, getWeekDateRange } from '../../lib/schedule';
 
-export function getStaticPaths() {
-  return courses.map((course) => ({ params: { course: course.id } }));
-}
-
 const { course: courseId } = Astro.params;
-const course = getCourse(courseId)!;
+const course = getCourse(courseId ?? '');
+
+if (!course) {
+  return new Response(null, { status: 404 });
+}
 
 const quizByWeek = await getQuizzesByWeek(course.id);
 const entries = await getCollection(course.id);
@@ -205,6 +206,8 @@ function downloadHrefFor(item: WeekItem): string {
             )}
 
             {quiz && <QuizExpress quizId={`${course.id}-${week.number}`} bank={quiz} />}
+
+            <UploadForm course={course.id} week={week.number} />
           </section>
         );
       })

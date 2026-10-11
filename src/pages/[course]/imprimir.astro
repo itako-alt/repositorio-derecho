@@ -2,15 +2,15 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { courses, getCourse } from '../../lib/courses';
+import { getCourse } from '../../lib/courses';
 import { resolveTitle, extractWeekNumber, bodyStartsWithH1 } from '../../lib/content';
 
-export function getStaticPaths() {
-  return courses.map((course) => ({ params: { course: course.id } }));
-}
-
 const { course: courseId } = Astro.params;
-const course = getCourse(courseId)!;
+const course = getCourse(courseId ?? '');
+
+if (!course) {
+  return new Response(null, { status: 404 });
+}
 
 const entries = await getCollection(course.id);
 
