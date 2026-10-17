@@ -48,5 +48,22 @@
       "sentence": "El homicidio simple está tipificado en el artículo ___ del Código Penal.",
       "answer": "106"
     }
+  ],
+  "summary": [
+    "<strong>Homicidio simple</strong> (art. 106): cualquiera puede ser sujeto activo o pasivo.",
+    "<strong>Parricidio</strong> (art. 107): exige actuar \"a sabiendas\" del vínculo familiar o conyugal con la víctima.",
+    "<strong>Feminicidio</strong> (art. 108-B): varón mata a mujer en contexto de violencia de género.",
+    "<strong>Asesinato</strong> (art. 108): agravantes como ferocidad, lucro, placer, alevosía, gran crueldad o medio peligroso.",
+    "<strong>Sicariato</strong> (art. 108-C): matar por encargo o pago; pena no menor de 25 años."
+  ],
+  "flashcards": [
+    { "front": "Homicidio simple", "back": "Art. 106. Matar a otro sin ninguna característica especial entre agente y víctima." },
+    { "front": "Parricidio", "back": "Art. 107. Exige que el agente actúe 'a sabiendas' del vínculo con la víctima." },
+    { "front": "Feminicidio", "back": "Art. 108-B. Varón mata a mujer en un contexto de violencia de género." },
+    { "front": "Sicariato", "back": "Art. 108-C. Matar por encargo o pago; pena no menor de 25 años." }
+  ],
+  "diagrams": [
+    { "parts": ["Homicidio + vínculo familiar conocido por el agente", "___"], "blankIndex": 1, "answer": "parricidio" },
+    { "parts": ["Asesinato", "artículo", "___"], "blankIndex": 2, "answer": "108" }
   ]
 }

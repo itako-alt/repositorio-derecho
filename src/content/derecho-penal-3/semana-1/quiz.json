@@ -44,5 +44,21 @@
       "answer": "justificacion",
       "accept": ["justificación"]
     }
+  ],
+  "summary": [
+    "<strong>Tipicidad</strong>: adecuación de la conducta al tipo penal descrito en la ley.",
+    "<strong>Antijuridicidad</strong>: contradicción de la conducta con el ordenamiento jurídico, salvo causa de justificación.",
+    "<strong>Culpabilidad</strong>: reprochabilidad personal al autor por haber podido actuar de otro modo.",
+    "Causas de justificación (excluyen la antijuridicidad, no la tipicidad): legítima defensa, estado de necesidad justificante, ejercicio legítimo de un derecho."
+  ],
+  "flashcards": [
+    { "front": "Tipicidad", "back": "Adecuación de la conducta al tipo penal descrito en la ley." },
+    { "front": "Antijuridicidad", "back": "Contradicción de la conducta con el ordenamiento jurídico, salvo que concurra una causa de justificación." },
+    { "front": "Culpabilidad", "back": "Reprochabilidad personal al autor por haber podido actuar de otro modo." },
+    { "front": "Legítima defensa", "back": "Causa de justificación que excluye la antijuridicidad." }
+  ],
+  "diagrams": [
+    { "parts": ["Conducta + tipo penal", "___", "Antijuridicidad"], "blankIndex": 1, "answer": "tipicidad" },
+    { "parts": ["Causas de justificación", "excluyen", "___"], "blankIndex": 2, "answer": "antijuridicidad" }
   ]
 }

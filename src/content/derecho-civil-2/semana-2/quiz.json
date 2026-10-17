@@ -54,5 +54,23 @@
       "sentence": "El matrimonio es un acto jurídico ___, porque la ley prohíbe imponerle condiciones.",
       "answer": "puro"
     }
+  ],
+  "summary": [
+    "<strong>Acto Jurídico</strong> (doctrina francesa): efectos fijados por la ley. <strong>Negocio Jurídico</strong> (pandectística alemana): autonomía privada.",
+    "<strong>Simple</strong> (una sola voluntad, ej. testamento) vs <strong>compuesto</strong> (varias voluntades, ej. compraventa).",
+    "<strong>Nominados</strong> (regulados por ley, ej. arrendamiento) vs <strong>innominados</strong> (atípicos).",
+    "<strong>Constitutivos</strong> (crean algo nuevo, efecto ex nunc) vs <strong>declarativos</strong> (confirman algo previo, efecto ex tunc).",
+    "<strong>Puros</strong> (sin condiciones, ej. matrimonio) vs <strong>modales</strong> (con condición, plazo o cargo)."
+  ],
+  "flashcards": [
+    { "front": "Acto Jurídico (doctrina francesa)", "back": "Manifestación de voluntad cuyos efectos ya vienen fijados por la ley." },
+    { "front": "Negocio Jurídico (pandectística alemana)", "back": "Las partes negocian y fijan libremente sus propias reglas (autonomía privada)." },
+    { "front": "Acto constitutivo", "back": "Crea una situación jurídica nueva; efectos hacia el futuro (ex nunc)." },
+    { "front": "Acto declarativo", "back": "Confirma un derecho que ya existía; efectos retroactivos (ex tunc)." },
+    { "front": "Acto puro", "back": "Solo contiene los elementos esenciales, sin condiciones (ej. matrimonio)." }
+  ],
+  "diagrams": [
+    { "parts": ["Acto simple", "ejemplo", "___"], "blankIndex": 2, "answer": "testamento" },
+    { "parts": ["Acto declarativo", "efecto", "___"], "blankIndex": 2, "answer": "ex tunc", "accept": ["retroactivo", "efecto retroactivo"] }
   ]
 }

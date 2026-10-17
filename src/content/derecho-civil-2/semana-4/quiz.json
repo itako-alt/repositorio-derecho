@@ -60,5 +60,24 @@
       "answer": "ratificacion",
       "accept": ["ratificación"]
     }
+  ],
+  "summary": [
+    "Esquema: el representado otorga <strong>poder</strong> al representante, quien actúa frente a un tercero, pero los efectos recaen sobre el representado.",
+    "<strong>Directa</strong>: el representante avisa que actúa en nombre de otro. <strong>Indirecta</strong>: actúa como si fuera él mismo.",
+    "<strong>Apoderamiento</strong> = acto de entregar el poder. <strong>Poder general</strong> = solo administración; <strong>poder especial</strong> = disposición (escritura pública).",
+    "Art. 161: exceso de facultades, poder vencido o falta de poder → el acto es <strong>ineficaz</strong> frente al representado.",
+    "<strong>Ratificación</strong> (art. 162): el representado valida el acto ineficaz, con efecto retroactivo.",
+    "Extinción del poder: muerte, revocación (arts. 149-150) o renuncia."
+  ],
+  "flashcards": [
+    { "front": "Apoderamiento", "back": "El acto mismo de entregar el poder al representante." },
+    { "front": "Representación indirecta", "back": "El representante actúa como si fuera él mismo, sin avisar que lo hace para otro." },
+    { "front": "Art. 161 del Código Civil", "back": "Regula la ineficacia del acto por exceso de facultades, poder vencido o falta de poder." },
+    { "front": "Ratificación (art. 162)", "back": "El representado valida un acto ineficaz, con efecto retroactivo." },
+    { "front": "¿Qué formalidad exige un poder para vender o hipotecar un bien?", "back": "Escritura pública." }
+  ],
+  "diagrams": [
+    { "parts": ["Falta de poder", "consecuencia", "___"], "blankIndex": 2, "answer": "acto ineficaz", "accept": ["ineficaz", "ineficacia"] },
+    { "parts": ["Ratificación", "tipo de efecto", "___"], "blankIndex": 2, "answer": "retroactivo", "accept": ["efecto retroactivo"] }
   ]
 }

@@ -1,0 +1,192 @@
+---
+import Icon from './Icon.astro';
+import type { ConceptDiagram } from '../lib/quiz';
+
+interface Props {
+  id: string;
+  diagrams: ConceptDiagram[];
+}
+
+const { id, diagrams } = Astro.props;
+---
+
+<div class="diagrams not-prose" id={`diagrams-${id}`} data-diagrams>
+  <script type="application/json" class="diagrams-data" set:html={JSON.stringify(diagrams)} />
+
+  <div class="diagrams__list" data-list></div>
+
+  <div class="diagrams__actions">
+    <button type="button" class="diagrams__check-btn" data-check>Revisar diagramas</button>
+  </div>
+  <p class="diagrams__score" data-score hidden></p>
+</div>
+
+<style>
+  .diagrams {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .diagrams__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  /* Las filas y nodos de cada diagrama se crean dinamicamente por JS
+     (innerHTML), por lo que no reciben el atributo de scope de Astro;
+     :global() es obligatorio para que estas reglas los alcancen. */
+  :global(.diagram-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  :global(.diagram-node) {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  :global(.diagram-arrow) {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  :global(.diagram-input) {
+    border: 2px dashed var(--color-brass-400);
+    background: transparent;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    width: 9rem;
+    text-align: center;
+  }
+
+  :global(.diagram-input):focus {
+    outline: none;
+    border-color: var(--color-brass-600);
+  }
+
+  :global(.diagram-input.is-correct) {
+    border-style: solid;
+    border-color: #16a34a;
+    color: #166534;
+  }
+
+  :global(.diagram-input.is-incorrect) {
+    border-style: solid;
+    border-color: #dc2626;
+    color: #991b1b;
+  }
+
+  :global(.dark) .diagram-input.is-correct {
+    color: #86efac;
+  }
+
+  :global(.dark) .diagram-input.is-incorrect {
+    color: #fca5a5;
+  }
+
+  :global(.diagram-answer) {
+    font-size: 0.75rem;
+    color: #991b1b;
+  }
+
+  :global(.dark .diagram-answer) {
+    color: #fca5a5;
+  }
+
+  .diagrams__check-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.375rem;
+    border: 1px solid #92702c;
+    background: #92702c;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .diagrams__check-btn:hover {
+    background: #745725;
+  }
+
+  .diagrams__score {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+</style>
+
+<script>
+  interface ConceptDiagram {
+    parts: string[];
+    blankIndex: number;
+    answer: string;
+    accept?: string[];
+  }
+
+  function normalize(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-diagrams]').forEach((root) => {
+    const dataEl = root.querySelector<HTMLScriptElement>('.diagrams-data')!;
+    const diagrams: ConceptDiagram[] = JSON.parse(dataEl.textContent || '[]');
+    const list = root.querySelector<HTMLElement>('[data-list]')!;
+
+    list.innerHTML = diagrams
+      .map((d, i) => {
+        const nodes = d.parts
+          .map((part, pi) =>
+            pi === d.blankIndex
+              ? `<input type="text" class="diagram-input" data-blank="${i}" autocomplete="off" spellcheck="false" placeholder="?" />`
+              : `<span class="diagram-node">${part}</span>`,
+          )
+          .join('<span class="diagram-arrow">&rarr;</span>');
+        return `<div class="diagram-row">${nodes}<span class="diagram-answer" data-answer-hint="${i}" hidden></span></div>`;
+      })
+      .join('');
+
+    root.querySelector('[data-check]')?.addEventListener('click', () => {
+      let correct = 0;
+      diagrams.forEach((d, i) => {
+        const input = list.querySelector<HTMLInputElement>(`[data-blank="${i}"]`)!;
+        const hint = list.querySelector<HTMLElement>(`[data-answer-hint="${i}"]`)!;
+        const accepted = [d.answer, ...(d.accept ?? [])].map(normalize);
+        const ok = accepted.includes(normalize(input.value));
+        input.classList.remove('is-correct', 'is-incorrect');
+        if (ok) {
+          correct++;
+          input.classList.add('is-correct');
+          hint.hidden = true;
+        } else {
+          input.classList.add('is-incorrect');
+          hint.textContent = `Respuesta: ${d.answer}`;
+          hint.hidden = false;
+        }
+      });
+      const score = root.querySelector<HTMLElement>('[data-score]')!;
+      score.hidden = false;
+      score.textContent = `Resultado: ${correct} / ${diagrams.length} correctos`;
+    });
+  });
+</script>

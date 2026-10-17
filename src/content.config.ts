@@ -32,6 +32,28 @@ const quizSchema = z.object({
       }),
     )
     .min(1),
+  /** Resumen compacto de la semana (3-5 viñetas), para repaso rapido de parcial/final. */
+  summary: z.array(z.string()).optional(),
+  /** Flashcards termino/definicion para repasar. */
+  flashcards: z
+    .array(
+      z.object({
+        front: z.string(),
+        back: z.string(),
+      }),
+    )
+    .optional(),
+  /** Cadenas de conceptos (ej. "Causa fuente" -> "___" -> "Efecto juridico") con un eslabon en blanco. */
+  diagrams: z
+    .array(
+      z.object({
+        parts: z.array(z.string()).min(2),
+        blankIndex: z.number().int().min(0),
+        answer: z.string(),
+        accept: z.array(z.string()).optional(),
+      }),
+    )
+    .optional(),
 });
 
 const derechoCivil2 = defineCollection({

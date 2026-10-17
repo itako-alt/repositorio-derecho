@@ -55,5 +55,24 @@
       "answer": "sincretica",
       "accept": ["sincrética", "unitaria"]
     }
+  ],
+  "summary": [
+    "El art. 140 CC exige \"fin lícito\" (inciso 3) como requisito de validez del acto jurídico.",
+    "<strong>Causa fuente</strong>: hecho que origina un efecto jurídico (ej. el contrato). <strong>Causa fin</strong>: finalidad perseguida por el sujeto.",
+    "<strong>Anticausalistas</strong>: la causa es inútil, se confunde con consentimiento y objeto. <strong>Causalistas</strong>: es un elemento autónomo.",
+    "<strong>Teoría objetiva</strong>: fin típico e igual para todo acto del mismo tipo; ignora motivos personales.",
+    "<strong>Teoría subjetiva</strong>: los motivos cuentan si son manifestados, determinantes y aceptados por la otra parte.",
+    "<strong>Teoría sincrética</strong> (la que sigue el autor): combina el fin objetivo y el subjetivo."
+  ],
+  "flashcards": [
+    { "front": "Causa fuente", "back": "El hecho que origina un efecto jurídico (ej. el contrato respecto de la obligación)." },
+    { "front": "Causa fin", "back": "La finalidad perseguida por el sujeto al celebrar el acto." },
+    { "front": "Anticausalistas", "back": "Sostienen que la causa es inútil: se confunde con el consentimiento y el objeto." },
+    { "front": "Teoría objetiva de la causa", "back": "El fin es típico y constante para todo acto del mismo tipo; ignora los motivos personales." },
+    { "front": "Requisitos de la causa fin subjetiva", "back": "Que el motivo sea manifestado, determinante, y aceptado por la otra parte." }
+  ],
+  "diagrams": [
+    { "parts": ["Causa fuente", "ejemplo", "___"], "blankIndex": 2, "answer": "el contrato", "accept": ["contrato"] },
+    { "parts": ["Código Civil de 1984 (vigente)", "postura sobre la causa", "___"], "blankIndex": 2, "answer": "causalista" }
   ]
 }

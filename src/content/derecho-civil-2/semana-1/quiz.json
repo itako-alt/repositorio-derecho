@@ -43,5 +43,23 @@
       "sentence": "El deudor no puede elegir el ___ bien del género cuando la obligación es de dar bien incierto.",
       "answer": "peor"
     }
+  ],
+  "summary": [
+    "<strong>Bien cierto</strong>: el objeto está individualizado desde el nacimiento de la obligación.",
+    "<strong>Bien incierto</strong>: se determina solo por género y cantidad; requiere un acto posterior de elección.",
+    "El deudor no puede elegir el peor bien del género en una obligación de dar bien incierto.",
+    "Pérdida del bien cierto sin culpa del deudor → la obligación se extingue (teoría del riesgo).",
+    "Pérdida del bien cierto por culpa del deudor → responde por daños y perjuicios."
+  ],
+  "flashcards": [
+    { "front": "Obligación de dar bien cierto", "back": "El objeto está perfectamente individualizado desde el nacimiento de la obligación." },
+    { "front": "Obligación de dar bien incierto", "back": "El objeto se determina solo por su género y cantidad; requiere un acto posterior de elección." },
+    { "front": "¿Qué pasa si el bien cierto se pierde sin culpa del deudor?", "back": "La obligación se extingue." },
+    { "front": "¿Qué pasa si la pérdida del bien cierto es por culpa del deudor?", "back": "El deudor responde por daños y perjuicios." },
+    { "front": "Regla de elección en obligación de dar bien incierto", "back": "El deudor no puede elegir el peor bien del género." }
+  ],
+  "diagrams": [
+    { "parts": ["Obligación de dar bien incierto", "se cumple con", "___"], "blankIndex": 2, "answer": "acto de eleccion", "accept": ["eleccion", "acto de elección"] },
+    { "parts": ["Pérdida del bien cierto sin culpa del deudor", "consecuencia", "___"], "blankIndex": 2, "answer": "extincion de la obligacion", "accept": ["se extingue", "extinción"] }
   ]
 }

@@ -49,5 +49,22 @@
       "sentence": "En el Perú, el ___ en sí mismo no es delito, pero sí se castiga instigarlo o ayudarlo.",
       "answer": "suicidio"
     }
+  ],
+  "summary": [
+    "<strong>Emoción violenta</strong> (art. 109): reacción casi inmediata a una provocación ajena al agente.",
+    "<strong>Infanticidio</strong> (art. 110): solo la madre biológica, durante el parto o el estado puerperal.",
+    "<strong>Homicidio culposo</strong> (art. 111): no hay dolo; se viola un deber objetivo de cuidado.",
+    "<strong>Homicidio piadoso</strong> (art. 112): enfermedad incurable, dolores intolerables, solicitud expresa y móvil de piedad.",
+    "<strong>Instigación o ayuda al suicidio</strong> (art. 113): el suicidio no es delito, pero sí instigarlo o ayudarlo."
+  ],
+  "flashcards": [
+    { "front": "Homicidio por emoción violenta", "back": "Art. 109. Reacción casi inmediata a una provocación ajena al agente." },
+    { "front": "Infanticidio", "back": "Art. 110. Solo lo comete la madre biológica, durante el parto o el estado puerperal." },
+    { "front": "Homicidio piadoso", "back": "Art. 112. Requiere enfermedad incurable, dolores intolerables, solicitud expresa y móvil de piedad." },
+    { "front": "¿Es delito el suicidio en el Perú?", "back": "No, pero sí se castiga instigarlo o ayudarlo (art. 113)." }
+  ],
+  "diagrams": [
+    { "parts": ["Homicidio piadoso", "requisito distintivo", "___"], "blankIndex": 2, "answer": "solicitud expresa", "accept": ["solicitud expresa del enfermo"] },
+    { "parts": ["Ayuda al suicidio + el ayudante ejecuta la muerte", "___"], "blankIndex": 1, "answer": "homicidio" }
   ]
 }

@@ -1,0 +1,211 @@
+---
+import Icon from './Icon.astro';
+import type { Flashcard } from '../lib/quiz';
+
+interface Props {
+  id: string;
+  cards: Flashcard[];
+}
+
+const { id, cards } = Astro.props;
+---
+
+<div class="flashcards not-prose" data-flashcards id={`flashcards-${id}`}>
+  <script type="application/json" class="flashcards-data" set:html={JSON.stringify(cards)} />
+
+  <div class="flashcards__card" data-card tabindex="0" role="button" aria-label="Voltear tarjeta">
+    <div class="flashcards__face flashcards__face--front" data-front></div>
+    <div class="flashcards__face flashcards__face--back" data-back></div>
+  </div>
+
+  <div class="flashcards__controls">
+    <button type="button" class="flashcards__btn" data-prev aria-label="Anterior">
+      <Icon name="chevron-left" class="h-4 w-4" />
+    </button>
+    <span class="flashcards__counter" data-counter>1 / 1</span>
+    <button type="button" class="flashcards__btn" data-next aria-label="Siguiente">
+      <Icon name="chevron-right" class="h-4 w-4" />
+    </button>
+    <button type="button" class="flashcards__btn flashcards__btn--shuffle" data-shuffle>
+      <Icon name="refresh-cw" class="h-3.5 w-3.5" />
+      Mezclar
+    </button>
+  </div>
+  <p class="flashcards__hint">Haz clic en la tarjeta para voltearla</p>
+</div>
+
+<style>
+  .flashcards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .flashcards__card {
+    position: relative;
+    width: 100%;
+    max-width: 28rem;
+    min-height: 10rem;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+
+  .flashcards__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backface-visibility: hidden;
+    transition: transform 0.4s;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .flashcards__face--front {
+    transform: rotateY(0deg);
+  }
+
+  .flashcards__face--back {
+    transform: rotateY(180deg);
+    color: var(--color-brass-700);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  :global(.dark) .flashcards__face--back {
+    color: var(--color-brass-400);
+  }
+
+  .flashcards__card[data-flipped='true'] .flashcards__face--front {
+    transform: rotateY(-180deg);
+  }
+
+  .flashcards__card[data-flipped='true'] .flashcards__face--back {
+    transform: rotateY(0deg);
+  }
+
+  .flashcards__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .flashcards__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    justify-content: center;
+    height: 2.2rem;
+    min-width: 2.2rem;
+    padding: 0 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+
+  .flashcards__btn:hover {
+    border-color: var(--color-brass-400);
+  }
+
+  .flashcards__counter {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 3rem;
+    text-align: center;
+  }
+
+  .flashcards__hint {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+</style>
+
+<script>
+  interface Flashcard {
+    front: string;
+    back: string;
+  }
+
+  function shuffle<T>(arr: T[]): T[] {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  class FlashcardDeck {
+    root: HTMLElement;
+    cards: Flashcard[];
+    order: number[];
+    index = 0;
+    cardEl: HTMLElement;
+    frontEl: HTMLElement;
+    backEl: HTMLElement;
+    counterEl: HTMLElement;
+
+    constructor(root: HTMLElement) {
+      this.root = root;
+      const dataEl = root.querySelector<HTMLScriptElement>('.flashcards-data')!;
+      this.cards = JSON.parse(dataEl.textContent || '[]');
+      this.order = this.cards.map((_, i) => i);
+      this.cardEl = root.querySelector('[data-card]')!;
+      this.frontEl = root.querySelector('[data-front]')!;
+      this.backEl = root.querySelector('[data-back]')!;
+      this.counterEl = root.querySelector('[data-counter]')!;
+
+      this.cardEl.addEventListener('click', () => this.flip());
+      this.cardEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.flip();
+        }
+      });
+      root.querySelector('[data-prev]')?.addEventListener('click', () => this.move(-1));
+      root.querySelector('[data-next]')?.addEventListener('click', () => this.move(1));
+      root.querySelector('[data-shuffle]')?.addEventListener('click', () => {
+        this.order = shuffle(this.order);
+        this.index = 0;
+        this.render();
+      });
+
+      this.render();
+    }
+
+    flip() {
+      const flipped = this.cardEl.dataset.flipped === 'true';
+      this.cardEl.dataset.flipped = String(!flipped);
+    }
+
+    move(delta: number) {
+      if (!this.cards.length) return;
+      this.index = (this.index + delta + this.order.length) % this.order.length;
+      this.cardEl.dataset.flipped = 'false';
+      this.render();
+    }
+
+    render() {
+      if (!this.cards.length) return;
+      const card = this.cards[this.order[this.index]];
+      this.frontEl.textContent = card.front;
+      this.backEl.textContent = card.back;
+      this.counterEl.textContent = `${this.index + 1} / ${this.cards.length}`;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-flashcards]').forEach((el) => new FlashcardDeck(el));
+</script>
