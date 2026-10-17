@@ -1,0 +1,90 @@
+{
+  "mcq": [
+    {
+      "question": "Los elementos accidentales del acto jurídico (condición, plazo y cargo) se llaman en conjunto:",
+      "options": ["Requisitos de validez", "Modalidades", "Vicios de la voluntad", "Formas solemnes"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Un acto jurídico sin condición, plazo ni cargo se llama:",
+      "options": ["Acto modal", "Acto nulo", "Acto puro", "Acto condicional"],
+      "correctIndex": 2
+    },
+    {
+      "question": "\"Te presto mi departamento mientras no te cases\" es un ejemplo de condición:",
+      "options": ["Suspensiva", "Resolutoria", "Potestativa pura", "Impropia"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Si la condición suspensiva es ilícita o imposible (art. 171), el acto jurídico:",
+      "options": ["Se considera no puesta y el acto sigue válido", "Es nulo en su totalidad", "Se convierte en plazo", "Se convierte en cargo"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Si la condición resolutoria es ilícita o imposible, se considera:",
+      "options": ["Nula toda la obligación", "\"No puesta\": el acto sigue siendo válido sin ella", "Un plazo convencional", "Un cargo accesorio"],
+      "correctIndex": 1
+    },
+    {
+      "question": "A diferencia de la condición, el plazo es un hecho futuro:",
+      "options": ["E incierto en que suceda", "Y cierto, aunque se ignore el momento exacto", "Que depende solo del deudor", "Que siempre requiere escritura pública"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Por regla general, el plazo suspensivo se presume establecido en beneficio de:",
+      "options": ["El acreedor", "El deudor (art. 179)", "Ambas partes por igual", "Un tercero"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El cargo o modo se impone típicamente en:",
+      "options": ["Contratos onerosos bilaterales", "Transmisiones a título gratuito (donaciones, testamentos)", "Contratos de arrendamiento", "Contratos de compraventa"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "Un acto con condición, plazo o cargo se llama acto ___; sin ellos, es un acto puro.",
+      "answer": "modal"
+    },
+    {
+      "sentence": "La condición ___ mantiene en suspenso los efectos del acto hasta que se cumpla el evento.",
+      "answer": "suspensiva"
+    },
+    {
+      "sentence": "La condición ___ deja que el acto produzca efectos desde ya, pero estos se extinguen si se cumple el evento.",
+      "answer": "resolutoria"
+    },
+    {
+      "sentence": "Según el art. 172, es nulo el acto cuya condición suspensiva depende exclusivamente de la voluntad del ___.",
+      "answer": "deudor"
+    },
+    {
+      "sentence": "El plazo se diferencia de la condición en que el plazo es un hecho futuro y ___, mientras la condición es incierta.",
+      "answer": "cierto"
+    }
+  ],
+  "summary": [
+    "<strong>Elementos accidentales</strong>: condición, plazo y cargo; el Código los llama \"modalidades\". No son necesarios para la validez del acto.",
+    "<strong>Condición</strong>: hecho futuro e incierto. Suspensiva = efectos en espera; resolutoria = efectos ya corren, pero pueden acabar.",
+    "<strong>Según quién decide</strong>: potestativa (voluntad de una parte), casual (azar o tercero), mixta (ambas).",
+    "<strong>Nulidad de la condición</strong>: suspensiva ilícita/imposible → nulo todo el acto (art. 171); resolutoria ilícita/imposible → se tiene por no puesta (acto sigue válido). Condición que depende solo de la voluntad del deudor → acto nulo (art. 172).",
+    "<strong>Plazo</strong>: hecho futuro y cierto (se sabe que pasará, aunque no cuándo). Inicial (desde cuándo) o final (hasta cuándo).",
+    "<strong>Beneficio del plazo</strong>: se presume a favor del deudor (art. 179); puede perderlo si cae en insolvencia (art. 181).",
+    "<strong>Cargo</strong>: obligación impuesta a quien recibe algo gratis (donación/herencia). Si no se cumple, el acto no se anula, pero genera responsabilidad del obligado."
+  ],
+  "flashcards": [
+    { "front": "Elementos accidentales del acto jurídico", "back": "Condición, plazo y cargo, llamados en conjunto \"modalidades\". El acto que los tiene es \"modal\"; sin ellos, es \"puro\"." },
+    { "front": "Condición suspensiva vs. resolutoria", "back": "Suspensiva: los efectos esperan a que se cumpla la condición. Resolutoria: los efectos ya corren, pero se acaban si se cumple la condición." },
+    { "front": "Condición potestativa, casual y mixta", "back": "Potestativa: depende de una parte. Casual: depende del azar o un tercero. Mixta: depende en parte de una parte y en parte de un tercero." },
+    { "front": "Art. 171 vs. art. 172", "back": "Art. 171: condición suspensiva ilícita/imposible anula todo el acto. Art. 172: condición que depende solo de la voluntad del deudor hace nulo el acto." },
+    { "front": "Diferencia entre condición y plazo", "back": "En la condición no se sabe SI va a pasar. En el plazo se sabe que SÍ pasará, solo falta saber CUÁNDO." },
+    { "front": "¿A quién beneficia el plazo por regla general?", "back": "Al deudor (art. 179): puede pagar antes, pero el acreedor no puede exigir el pago antes de tiempo." },
+    { "front": "Cargo o modo", "back": "Obligación impuesta a quien recibe una liberalidad (donación/herencia). Si no se cumple, el acto sigue válido pero el obligado responde." }
+  ],
+  "diagrams": [
+    { "parts": ["Condición + hecho futuro e incierto", "plazo + hecho futuro y", "___"], "blankIndex": 2, "answer": "cierto" },
+    { "parts": ["Condición suspensiva ilícita o imposible", "art. 171", "___"], "blankIndex": 2, "answer": "acto nulo", "accept": ["nulo", "nulidad del acto"] },
+    { "parts": ["Condición resolutoria ilícita o imposible", "se considera", "___"], "blankIndex": 2, "answer": "no puesta" },
+    { "parts": ["Plazo suspensivo", "se presume a favor del", "___"], "blankIndex": 2, "answer": "deudor" }
+  ]
+}

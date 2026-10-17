@@ -1,0 +1,115 @@
+{
+  "mcq": [
+    {
+      "question": "Los tres elementos de la condición son:",
+      "options": ["Futuridad, certeza y arbitrariedad", "Futuridad, incertidumbre y arbitrariedad", "Licitud, posibilidad y forma", "Objetividad, voluntad y plazo"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La condición \"impropia\" se caracteriza porque el evento condicionante:",
+      "options": ["Es incierto y futuro", "No es incierto (imposible, ilícito, presente o pasado)", "Depende solo de un tercero", "Siempre es tácita"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La condición \"perpleja\" se produce cuando:",
+      "options": ["Los términos son opuestos y contradictorios, haciendo nulo el acto", "La condición depende del azar", "El plazo coincide con la condición", "El beneficiario es incapaz"],
+      "correctIndex": 0
+    },
+    {
+      "question": "Según el art. 174 (indivisibilidad de la condición), si se cumple solo en parte:",
+      "options": ["La obligación es exigible proporcionalmente", "No es exigible la obligación, salvo pacto en contrario", "El acto se anula automáticamente", "Se convierte en plazo"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El art. 177 (irretroactividad) establece que la condición cumplida:",
+      "options": ["Opera desde la celebración del acto", "Opera desde su cumplimiento hacia el futuro, salvo pacto en contrario", "Siempre tiene efecto retroactivo total", "Solo aplica a condiciones resolutorias"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El plazo \"judicial\" (art. 182) es aquel que:",
+      "options": ["Fija la ley expresamente", "Fija el juez cuando el acto no señala plazo pero se deduce que quisieron concederlo", "Pactan libremente las partes", "Se computa por días hábiles"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Según el art. 183, el cómputo del plazo civil se hace:",
+      "options": ["Solo en días hábiles", "Por días naturales, sin contar el día del acto pero sí el del vencimiento", "Contando el día del acto y no el del vencimiento", "Según el calendario juliano"],
+      "correctIndex": 1
+    },
+    {
+      "question": "La caducidad del plazo (art. 181) permite al acreedor exigir el pago antes de tiempo cuando:",
+      "options": ["El deudor se vuelve insolvente sin garantizar la deuda", "El deudor paga anticipadamente", "El acreedor lo decide sin causa", "Ha transcurrido la mitad del plazo"],
+      "correctIndex": 0
+    },
+    {
+      "question": "El cargo o modo, a diferencia de la condición y el plazo, ___ la eficacia del acto jurídico.",
+      "options": ["Sí afecta, suspendiéndola", "No afecta; se resuelve en una obligación a cargo del beneficiario", "La extingue de inmediato", "La condiciona retroactivamente"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Según el art. 187, el gravado con el cargo no está obligado a cumplirlo:",
+      "options": ["Nunca, el cargo siempre es exigible en su totalidad", "En la medida en que exceda el valor de la liberalidad recibida", "Si el imponente ya falleció", "Si el cargo es a favor de un tercero"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Si el cargo es ilícito o imposible (art. 189), el acto jurídico:",
+      "options": ["Es nulo en su totalidad", "Subsiste sin el cargo", "Se convierte en condición", "Se transmite a los herederos igual"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "Los tres elementos de la condición son futuridad, ___ y arbitrariedad.",
+      "answer": "incertidumbre"
+    },
+    {
+      "sentence": "La condición ___ es la que no cumple con la incertidumbre: es imposible, ilícita, presente o pasada.",
+      "answer": "impropia"
+    },
+    {
+      "sentence": "Según el art. 174, cumplida en parte la condición, no es ___ la obligación, salvo pacto en contrario.",
+      "answer": "exigible"
+    },
+    {
+      "sentence": "El plazo se presume establecido a favor del ___, salvo que se pacte a favor del acreedor o de ambos (art. 179).",
+      "answer": "deudor"
+    },
+    {
+      "sentence": "El cargo debe consistir en un hecho ___ y posible.",
+      "answer": "licito",
+      "accept": ["lícito"]
+    },
+    {
+      "sentence": "Según el art. 188, la obligación de cumplir el cargo pasa a los ___ del gravado, salvo que sea personalísima.",
+      "answer": "herederos"
+    }
+  ],
+  "summary": [
+    "<strong>Elementos de la condición</strong>: futuridad, incertidumbre y arbitrariedad (debe pactarse expresamente, no hay condición tácita).",
+    "<strong>Clasificaciones adicionales</strong>: propia (lícita, posible, cumple los 3 elementos) vs. impropia (no incierta: imposible, ilícita, presente o pasada); perpleja (términos contradictorios → acto nulo); positiva/negativa.",
+    "<strong>Indivisibilidad</strong> (art. 174): cumplida en parte, la obligación no es exigible, salvo pacto en contrario.",
+    "<strong>Irretroactividad</strong> (art. 177): la condición cumplida opera hacia el futuro desde su cumplimiento, salvo pacto en contrario.",
+    "<strong>Clases de plazo</strong>: suspensivo/resolutorio, cierto/incierto, legal, judicial (lo fija el juez, art. 182) y convencional.",
+    "<strong>Cómputo del plazo</strong> (art. 183): días naturales, de medianoche a medianoche; no cuenta el día del acto pero sí el del vencimiento.",
+    "<strong>Caducidad del plazo</strong> (art. 181): el deudor pierde el beneficio del plazo si cae en insolvencia, no otorga garantías pactadas o estas disminuyen por su culpa.",
+    "<strong>El cargo</strong> no afecta la eficacia del acto (a diferencia de condición y plazo); es una obligación accesoria exigible por el imponente o el beneficiario. No puede exceder el valor de la liberalidad (art. 187); pasa a los herederos salvo que sea personalísimo (art. 188); si es ilícito o imposible, el acto subsiste sin cargo (art. 189)."
+  ],
+  "flashcards": [
+    { "front": "Elementos de la condición", "back": "Futuridad, incertidumbre y arbitrariedad. Debe pactarse expresamente, nunca es tácita." },
+    { "front": "Condición propia vs. impropia", "back": "Propia: lícita, posible y cumple los 3 elementos. Impropia: el evento no es incierto (imposible, ilícito, presente o pasado)." },
+    { "front": "Condición perpleja", "back": "Términos contradictorios e incomprensibles; hace nulo el acto jurídico." },
+    { "front": "Art. 174 (indivisibilidad)", "back": "Cumplida en parte la condición, no es exigible la obligación, salvo pacto en contrario." },
+    { "front": "Art. 177 (irretroactividad)", "back": "La condición cumplida opera desde ese momento hacia el futuro, no retroactivamente, salvo pacto en contrario." },
+    { "front": "Plazo judicial", "back": "Art. 182. El juez no crea el plazo (ya existe por la naturaleza del acto); solo fija su duración cuando no está señalado." },
+    { "front": "Cómputo del plazo civil", "back": "Art. 183. Días naturales, de medianoche a medianoche; no se cuenta el día del acto pero sí el del vencimiento." },
+    { "front": "Caducidad del plazo", "back": "Art. 181. El deudor pierde el beneficio del plazo si se vuelve insolvente, no otorga las garantías pactadas o estas disminuyen por su culpa." },
+    { "front": "¿El cargo afecta la eficacia del acto?", "back": "No. A diferencia de la condición y el plazo, el cargo no suspende ni limita la eficacia; es una obligación accesoria del beneficiario." },
+    { "front": "Art. 187 (valor del cargo)", "back": "El gravado no está obligado a cumplir el cargo en la medida en que exceda el valor de la liberalidad recibida." }
+  ],
+  "diagrams": [
+    { "parts": ["Futuridad, incertidumbre y", "___"], "blankIndex": 1, "answer": "arbitrariedad" },
+    { "parts": ["Condición con términos contradictorios", "se llama condición", "___"], "blankIndex": 2, "answer": "perpleja" },
+    { "parts": ["Condición cumplida en parte", "art. 174", "obligación no", "___"], "blankIndex": 3, "answer": "exigible" },
+    { "parts": ["Deudor insolvente sin garantizar la deuda", "pierde el beneficio del", "___"], "blankIndex": 2, "answer": "plazo" },
+    { "parts": ["Cargo ilícito o imposible", "art. 189", "el acto", "___ sin cargo"], "blankIndex": 3, "answer": "subsiste" }
+  ]
+}

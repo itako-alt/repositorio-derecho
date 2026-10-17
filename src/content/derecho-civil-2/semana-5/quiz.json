@@ -1,0 +1,96 @@
+{
+  "mcq": [
+    {
+      "question": "¿Cuál es la frase clave para identificar que una forma es \"ad solemnitatem\" (requisito de validez)?",
+      "options": ["\"A falta de pacto\"", "\"Bajo sanción de nulidad\"", "\"Salvo disposición contraria\"", "\"A elección de las partes\""],
+      "correctIndex": 1
+    },
+    {
+      "question": "Según el art. 160, los efectos del acto celebrado por el representante dentro de las facultades conferidas:",
+      "options": ["Recaen sobre el representante", "Recaen directamente sobre el representado", "No producen ningún efecto", "Dependen de ratificación posterior"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Para disponer o gravar bienes del representado (art. 156), el poder requiere:",
+      "options": ["Solo ser un poder general", "Facultad expresa y escritura pública, bajo nulidad", "Autorización judicial previa", "Ser otorgado por escrito simple"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El plazo máximo de un poder irrevocable (art. 153) es:",
+      "options": ["6 meses", "2 años", "1 año", "No tiene plazo máximo"],
+      "correctIndex": 2
+    },
+    {
+      "question": "Cuando el representante actúa sin poder o excediendo sus facultades (falsus procurator, art. 161), el acto:",
+      "options": ["Es nulo de pleno derecho", "Es ineficaz para el representado mientras no lo ratifique", "Obliga igual al representado", "Se convierte automáticamente en autocontrato"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El autocontrato (art. 166) es anulable, salvo que:",
+      "options": ["El representante sea menor de edad", "La ley lo permita, haya autorización específica o no exista conflicto de intereses", "Se haga por escritura pública", "El representado sea una persona jurídica"],
+      "correctIndex": 1
+    },
+    {
+      "question": "El patrimonio autónomo (art. 65 CPC) se define como:",
+      "options": ["Una persona jurídica con patrimonio propio", "Dos o más personas con interés común sobre un bien, sin ser persona jurídica", "El patrimonio de un menor de edad", "Un fideicomiso bancario"],
+      "correctIndex": 1
+    },
+    {
+      "question": "Según el art. 170 (interpretación teleológica), la cláusula se interpreta según:",
+      "options": ["Lo literalmente expresado", "Las demás cláusulas del acto", "La naturaleza y el fin (objeto) del acto", "La voluntad interna no declarada"],
+      "correctIndex": 2
+    },
+    {
+      "question": "La regla \"contra proferentem\" se aplica principalmente en:",
+      "options": ["Los testamentos", "Los contratos de adhesión o contratación masiva", "Los contratos entre familiares", "Los actos unilaterales"],
+      "correctIndex": 1
+    }
+  ],
+  "fillBlank": [
+    {
+      "sentence": "La forma ___ es solo un requisito de validez; sin ella el acto es nulo.",
+      "answer": "ad solemnitatem",
+      "accept": ["solemnitatem"]
+    },
+    {
+      "sentence": "El art. 149 permite al poderdante revocar el poder de forma ___, en cualquier momento.",
+      "answer": "unilateral"
+    },
+    {
+      "sentence": "La ___ del acto celebrado sin poder o con exceso lo hace retroactivamente eficaz para el representado, con la forma prescrita para el acto.",
+      "answer": "ratificacion",
+      "accept": ["ratificación"]
+    },
+    {
+      "sentence": "El dependiente (vendedor, cajero) se presume ___ del principal, salvo prueba en contrario (art. 165).",
+      "answer": "representante"
+    },
+    {
+      "sentence": "Ante una cláusula dudosa, el orden de interpretación es: art. 168 (objetiva), art. 169 (sistemática) y art. ___ (teleológica).",
+      "answer": "170"
+    }
+  ],
+  "summary": [
+    "<strong>Forma</strong> (140–144): \"bajo sanción de nulidad\" = ad solemnitatem (requisito de validez); si no aparece esa frase = ad probationem (solo prueba).",
+    "<strong>Poder</strong> (145–156): acto unilateral; general = administración ordinaria; especial = solo lo detallado; disponer/gravar exige facultad expresa y escritura pública bajo nulidad (art. 156).",
+    "<strong>Extinción del poder</strong> (149–154): revocación unilateral (salvo pacto de irrevocabilidad hasta 1 año), renuncia recepticia, muerte, vencimiento, entre otras.",
+    "<strong>Sustitución vs. delegación</strong> (157–159): en la sustitución el representante sale; en la delegación conserva sus facultades.",
+    "<strong>Falsus procurator</strong> (161–162): actuar sin poder o con exceso vuelve el acto ineficaz, salvo ratificación con la forma prescrita (retroactiva).",
+    "<strong>Autocontrato</strong> (166): anulable por conflicto de intereses, salvo ley, autorización específica o ausencia de conflicto.",
+    "<strong>Representación procesal</strong> (CPC 63–65): incapaces por representante legal; personas jurídicas según ley/estatuto; patrimonio autónomo se demanda a todos los partícipes.",
+    "<strong>Interpretación</strong> (168–170): objetiva (lo expresado + buena fe) → sistemática (cláusulas entre sí) → teleológica (fin del acto). Contra proferentem en contratación masiva."
+  ],
+  "flashcards": [
+    { "front": "¿Cómo distinguir forma ad solemnitatem de ad probationem?", "back": "Si el artículo dice \"bajo sanción de nulidad\" es ad solemnitatem (requisito de validez); si no lo dice, es ad probationem (solo sirve para probar)." },
+    { "front": "Poder general vs. poder especial", "back": "General: administración ordinaria. Especial: solo los actos detallados expresamente (literalidad)." },
+    { "front": "Falsus procurator", "back": "Art. 161. Quien actúa sin poder o excediéndolo celebra un acto ineficaz para el representado, salvo que este lo ratifique." },
+    { "front": "Autocontrato", "back": "Art. 166. El representante contrata consigo mismo; es anulable por conflicto de intereses, salvo ley, autorización específica o ausencia de conflicto." },
+    { "front": "Orden de interpretación del acto jurídico", "back": "Art. 168 (objetiva: lo expresado y la buena fe) → art. 169 (sistemática: cláusulas entre sí) → art. 170 (teleológica: fin del acto)." },
+    { "front": "Patrimonio autónomo", "back": "Art. 65 CPC. Dos o más personas con interés común sobre un bien, sin constituir persona jurídica. Como demandados, deben serlo todos." }
+  ],
+  "diagrams": [
+    { "parts": ["Forma + \"bajo sanción de nulidad\"", "___"], "blankIndex": 1, "answer": "ad solemnitatem", "accept": ["solemnitatem"] },
+    { "parts": ["Representante sin poder o con exceso", "acto", "___ para el representado"], "blankIndex": 2, "answer": "ineficaz" },
+    { "parts": ["Interpretación objetiva (168)", "sistemática (169)", "___ (170)"], "blankIndex": 2, "answer": "teleologica", "accept": ["teleológica"] }
+  ]
+}
